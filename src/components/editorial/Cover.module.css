@@ -1,0 +1,22 @@
+.figure {
+  margin: 0;
+}
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-inset);
+}
+.frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.credit {
+  margin-top: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  color: var(--fg-subtle);
+}

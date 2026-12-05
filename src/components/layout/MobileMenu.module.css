@@ -1,0 +1,60 @@
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--fg);
+}
+@media (min-width: 1080px) {
+  .toggle,
+  .sheet {
+    display: none !important;
+  }
+}
+.sheet {
+  /* Vive dentro del contexto de apilamiento de la barra (.inner, z 2): con z -1 queda bajo
+     el logo y los botones, pero por encima de todo el contenido de la página. */
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--c-carbon);
+  padding: calc(var(--header-h) + var(--s-5)) var(--gutter) var(--s-8);
+}
+.sheet[data-open] {
+  animation: fade-up var(--t-base) var(--ease);
+}
+.list {
+  border-top: var(--border);
+}
+.link {
+  display: grid;
+  row-gap: 4px;
+  padding: var(--s-4) 0;
+  border-bottom: var(--border);
+}
+.label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(1.7rem, 1.2rem + 3vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.hint {
+  font-size: var(--fs-small);
+  color: var(--fg-subtle);
+}
+.link[aria-current='page'] .label {
+  color: var(--c-magenta);
+}
+.account {
+  margin-top: var(--s-6);
+}
+.accountLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}

@@ -1,0 +1,39 @@
+.region {
+  position: fixed;
+  z-index: var(--z-toast);
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: grid;
+  gap: var(--s-2);
+  width: min(440px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.toast {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 14px 18px 14px 20px;
+  background: var(--c-paper);
+  color: #16171b;
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: var(--shadow-float);
+  animation: fade-up var(--t-base) var(--ease);
+}
+.bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--c-blue-ink);
+}
+.toast[data-tone='error'] .bar {
+  background: var(--c-coral-ink);
+}
+.toast[data-tone='info'] .bar {
+  background: var(--c-magenta-ink);
+}

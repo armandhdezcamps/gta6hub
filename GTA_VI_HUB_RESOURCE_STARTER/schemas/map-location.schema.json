@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GTA VI HUB map location",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "category",
+    "verification_status",
+    "source_url"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "region": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "map_x": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Normalized X coordinate 0..1 after map calibration; null until verified."
+    },
+    "map_y": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Normalized Y coordinate 0..1 after map calibration; null until verified."
+    },
+    "coordinate_precision": {
+      "enum": [
+        "exact",
+        "approximate",
+        "area_only",
+        "unknown"
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "official",
+        "in_game_verified",
+        "community_documented",
+        "reported",
+        "theory",
+        "unverified"
+      ]
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "source_title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_asset": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checked_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "spoiler_level": {
+      "enum": [
+        "none",
+        "light",
+        "major"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

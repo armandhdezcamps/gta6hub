@@ -1,0 +1,59 @@
+# ─── Dependencias y salidas de compilación ──────────────────────────
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.turbo/
+.vercel/
+
+# ─── Variables de entorno y secretos (solo se publica .env.example) ──
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+
+# ─── Datos locales: bases de datos, copias, subidas y cachés ─────────
+# Las bases de datos contienen cuentas de usuario (hashes, sesiones) y copias de seguridad.
+data/*.db
+data/*.db-*
+*.sqlite
+*.sqlite3
+data/uploads/
+data/media-cache/
+data/map-tiles/
+
+# ─── Material oficial de Rockstar Games (licencia no redistribuible) ─
+# Rockstar no concede una licencia explícita de redistribución para publicaciones digitales.
+# Estas carpetas se obtienen de la galería oficial (ver README → «Material oficial»):
+# la web funciona sin ellas con OFFICIAL_MEDIA=off.
+GTAVI_Artwork_Wallpapers/
+GTAVI_Screenshots/
+# Ilustración de autoría desconocida, excluida del registro de recursos.
+LOGOS_GTA/imagen_secundaria_chula.png
+
+# ─── Registros, temporales y configuración local ─────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.cache/
+*.tmp
+*.temp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/

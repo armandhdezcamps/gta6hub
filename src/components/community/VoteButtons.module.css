@@ -1,0 +1,31 @@
+.votes {
+  display: grid;
+  align-content: start;
+  align-self: start;
+  justify-items: center;
+  gap: 2px;
+  width: 3rem;
+}
+.btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  color: var(--fg-muted);
+  border: 1px solid var(--line);
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.btn:hover {
+  color: var(--fg);
+  border-color: var(--line-strong);
+}
+.btn[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.score {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 1rem;
+}

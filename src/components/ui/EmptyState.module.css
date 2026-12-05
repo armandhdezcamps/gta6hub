@@ -1,0 +1,23 @@
+.empty {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+  max-width: 60ch;
+  padding: var(--s-6) 0 var(--s-6) var(--s-5);
+  border-left: 2px solid var(--line-strong);
+}
+.empty[data-tone='pending'] {
+  border-left-color: var(--warn);
+}
+.title {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-stretch: 108%;
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+.text {
+  color: var(--fg-muted);
+  font-size: var(--fs-ui);
+  line-height: 1.6;
+}

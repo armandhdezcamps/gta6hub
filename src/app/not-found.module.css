@@ -1,0 +1,21 @@
+.page {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  padding-block: var(--section);
+  min-height: 60vh;
+}
+.mark {
+  opacity: 0.95;
+}
+.copy {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+}
+@media (max-width: 640px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

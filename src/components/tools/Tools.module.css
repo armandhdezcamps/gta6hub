@@ -1,0 +1,125 @@
+.overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: var(--border-strong);
+}
+.stat {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-5) var(--s-5) 0;
+}
+.stat + .stat {
+  padding-left: var(--s-5);
+  border-left: var(--border);
+}
+.statValue {
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-stretch: 118%;
+  font-size: clamp(2.4rem, 1.6rem + 2.5vw, 3.8rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.statTotal {
+  font-size: 0.45em;
+  color: var(--fg-subtle);
+  letter-spacing: 0;
+}
+.statTrack {
+  height: 4px;
+  background: var(--line);
+}
+.statTrack span {
+  display: block;
+  height: 100%;
+  background: var(--c-paper);
+  transition: width var(--t-slow) var(--ease);
+}
+.stat[data-tone='cyan'] .statTrack span {
+  background: var(--c-blue);
+}
+.stat[data-tone='coral'] .statTrack span {
+  background: var(--c-coral);
+}
+.stat[data-tone='magenta'] .statTrack span {
+  background: var(--c-magenta);
+}
+.checklist {
+  display: grid;
+  gap: var(--s-4);
+}
+.addForm {
+  display: flex;
+  gap: var(--s-2);
+}
+.addForm .input {
+  flex: 1;
+  min-width: 0;
+}
+.items {
+  border-top: var(--border);
+}
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  border-bottom: var(--border);
+}
+.taskLabel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 48px;
+  cursor: pointer;
+}
+.taskLabel input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--c-magenta);
+  flex: none;
+}
+.task[data-done] .taskLabel span {
+  color: var(--fg-subtle);
+  text-decoration: line-through;
+}
+.taskDelete {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--fg-subtle);
+}
+.taskDelete:hover {
+  color: var(--warn);
+}
+.empty {
+  padding: var(--s-4) 0;
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+}
+.regionChecks {
+  border-top: var(--border);
+}
+.regionChecks li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-block: var(--s-2);
+  border-bottom: var(--border);
+  font-weight: 500;
+}
+@media (max-width: 960px) {
+  .overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .stat:nth-child(n + 3) {
+    border-top: var(--border);
+  }
+}

@@ -1,0 +1,97 @@
+.strip {
+  border-bottom: var(--border);
+  background: var(--c-carbon);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.stripInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: 32px;
+}
+.stripStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.live {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-blue);
+  box-shadow: 0 0 0 3px rgb(82 161 250 / 0.2);
+  flex: none;
+}
+.sep {
+  color: var(--fg-subtle);
+}
+.stripDay {
+  white-space: nowrap;
+  color: var(--fg);
+}
+.short {
+  display: none;
+}
+@media (max-width: 640px) {
+  .sep,
+  .platforms,
+  .long {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--c-carbon);
+  border-bottom: var(--border);
+}
+/* Firma de marca: el degradado del «6» reducido a un filo de 1 px. Único uso en la cabecera. */
+.header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--brand-line);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 1rem + 1.5vw, 2.75rem);
+  height: var(--header-h);
+}
+.brand {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+@media (max-width: 1080px) {
+  .signin {
+    display: none !important;
+  }
+}

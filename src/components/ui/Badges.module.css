@@ -1,0 +1,56 @@
+.verification {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+.verification[data-v='official'] {
+  color: var(--st-official);
+}
+.verification[data-v='ingame'] {
+  color: var(--st-ingame);
+}
+.verification[data-v='community'] {
+  color: var(--st-community);
+}
+.verification[data-v='theory'] {
+  color: var(--st-theory);
+}
+.verification[data-v='pending'] {
+  color: var(--st-pending);
+}
+.glyph {
+  flex: none;
+}
+
+.spoiler {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--fg-subtle);
+  white-space: nowrap;
+}
+.spoiler::before {
+  content: '';
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+}
+.spoiler[data-s='minor'] {
+  color: var(--fg-muted);
+}
+.spoiler[data-s='major'] {
+  color: var(--warn);
+}

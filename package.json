@@ -1,0 +1,32 @@
+{
+  "name": "gta6hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GTA6HUB — Plataforma independiente en español dedicada a GTA VI, con mapas, guías, vehículos, personajes, secretos y noticias.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "admin:create": "node scripts/create-admin.mjs",
+    "media:verify": "node scripts/verify-official-media.mjs",
+    "map:tiles": "node scripts/build-map-tiles.mjs"
+  },
+  "dependencies": {
+    "leaflet": "1.9.4",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/leaflet": "1.9.22",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

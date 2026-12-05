@@ -1,0 +1,41 @@
+.page {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+  padding-block: var(--section);
+  max-width: 860px;
+}
+.steps {
+  width: 100%;
+  margin-top: var(--s-4);
+  border-top: var(--border-strong);
+}
+.step {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  gap: var(--s-4);
+  align-items: center;
+  padding-block: var(--s-5);
+  border-bottom: var(--border);
+}
+.step:hover .stepTitle {
+  color: var(--accent);
+}
+.stepNum {
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-size: 1.6rem;
+  color: var(--c-magenta);
+}
+.stepBody {
+  display: grid;
+  gap: 4px;
+}
+.stepTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: color var(--t-fast) var(--ease);
+}

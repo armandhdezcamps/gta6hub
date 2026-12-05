@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GTA VI HUB vehicle",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "verification_status",
+    "source_url"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "manufacturer_in_game": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "class": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "vehicle_type": {
+      "enum": [
+        "car",
+        "motorcycle",
+        "boat",
+        "aircraft",
+        "utility",
+        "other",
+        "unknown"
+      ]
+    },
+    "real_world_inspiration": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Community interpretation; never present as official unless explicitly sourced."
+    },
+    "speed_rating": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "acceleration_rating": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "braking_rating": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "traction_rating": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "offroad_rating": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "stats_scale": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stats_conditions": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "image_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "image_license": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "official",
+        "in_game_verified",
+        "community_documented",
+        "reported",
+        "theory",
+        "unverified"
+      ]
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "source_title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_asset": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checked_at": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "additionalProperties": false
+}

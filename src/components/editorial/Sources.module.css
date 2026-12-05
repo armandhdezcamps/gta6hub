@@ -1,0 +1,71 @@
+.sources {
+  display: grid;
+  gap: var(--s-3);
+}
+.item {
+  display: grid;
+  grid-template-columns: 1.8rem 1fr;
+  gap: var(--s-2);
+  padding-block: var(--s-2);
+  border-bottom: var(--border);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+.num {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  color: var(--fg-subtle);
+  padding-top: 2px;
+}
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.2em;
+}
+.link:hover {
+  text-decoration-color: var(--accent);
+}
+.link svg {
+  display: inline;
+  vertical-align: -1px;
+}
+.date {
+  color: var(--fg-subtle);
+}
+.summary {
+  display: grid;
+  gap: var(--s-1);
+  padding-bottom: var(--s-3);
+  border-bottom: var(--border);
+}
+.body {
+  display: grid;
+  gap: 2px;
+}
+.label {
+  font-weight: 500;
+}
+.meta {
+  font-size: var(--fs-micro);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--fg-subtle);
+}
+.evidence {
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+}
+.footer {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+.signature {
+  flex: none;
+}
