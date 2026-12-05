@@ -220,9 +220,13 @@ Detalle completo y limitaciones: [`docs/IMPLEMENTATION_REPORT.md`](docs/IMPLEMEN
 
 ## Licencia
 
-El código de este repositorio **todavía no tiene una licencia de código abierto**. Mientras el titular no elija una, se aplican todos los derechos reservados: puedes leerlo y revisarlo, pero no reutilizarlo.
+El código y la documentación de este repositorio se publican con la **[licencia MIT](LICENSE)**.
 
-La marca GTA6HUB (`LOGOS_GTA/` y `public/assets/brand/`) es del titular del proyecto. Las tipografías (Archivo, IBM Plex) tienen licencia SIL Open Font License.
+**Fuera de la licencia MIT:**
+
+- **Marca GTA6HUB:** el nombre y los logos (`LOGOS_GTA/`, `public/assets/brand/`, y `favicon.ico`, `icon.png` y `apple-icon.png` en `src/app/`) son del titular del proyecto, con todos los derechos reservados. Si reutilizas el código, sustituye la marca por la tuya.
+- **Material y marcas de terceros:** «Grand Theft Auto», «GTA», «Rockstar Games» y su material (que no se incluye en el repositorio) pertenecen a sus titulares. La licencia MIT no concede ningún derecho sobre ellos.
+- **Tipografías:** Archivo e IBM Plex mantienen su licencia SIL Open Font License.
 
 ## Despliegue
 

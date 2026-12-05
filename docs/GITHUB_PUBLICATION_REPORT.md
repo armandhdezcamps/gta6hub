@@ -63,7 +63,7 @@ Fecha: 2026-12-05. Detalle de la auditoría previa: [`GITHUB_PREPARATION_AUDIT.m
 1. **Error de hidratación sin material oficial.** Ya existía, pero solo aparecía con `OFFICIAL_MEDIA=off`, que es como arranca un clon del repositorio. El estado «imagen no disponible» metía un enlace dentro de las tarjetas-enlace de personajes. **Corregido** con el prop `fallbackLink={false}` en `Photo`, sin cambios de diseño. Detalle en la auditoría, sección 6.
 2. **Ruta absoluta del ordenador local** en `docs/IMPLEMENTATION_REPORT.md`. **Sustituida.**
 3. **ESLint no está configurado** en el proyecto. No se ha añadido: es una dependencia nueva y una decisión de estilo.
-4. **El código no tiene licencia.** Mientras el titular no elija una, se aplican todos los derechos reservados (indicado en el README).
+4. **Licencia.** Al publicar, el código no tenía licencia. Después se añadió la **licencia MIT** (`LICENSE`, campo `license` en `package.json`) para el código y la documentación. La marca GTA6HUB y el material de terceros quedan fuera, como explica el README.
 
 ## Comprobaciones técnicas
 
@@ -79,8 +79,7 @@ Fecha: 2026-12-05. Detalle de la auditoría previa: [`GITHUB_PREPARATION_AUDIT.m
 
 ## Próximos pasos
 
-1. Elegir una licencia para el código (por ejemplo MIT o AGPL-3.0) y añadir `LICENSE`.
-2. Configurar ESLint (`eslint` + `eslint-config-next`) y una acción de GitHub que ejecute `typecheck` y `build` en cada push.
-3. Activar en GitHub la protección de la rama `main`, el escaneo de secretos (*secret scanning* y *push protection*) y Dependabot.
-4. Mantener `OFFICIAL_MEDIA=off` en cualquier despliegue público hasta decidir los derechos de imagen.
-5. Añadir *topics* al repositorio (`nextjs`, `gta6`, `leaflet`, `spanish`) y, si se despliega, la URL del sitio en la descripción.
+1. Configurar ESLint (`eslint` + `eslint-config-next`) y una acción de GitHub que ejecute `typecheck` y `build` en cada push.
+2. Activar en GitHub la protección de la rama `main`, el escaneo de secretos (*secret scanning* y *push protection*) y Dependabot.
+3. Mantener `OFFICIAL_MEDIA=off` en cualquier despliegue público hasta decidir los derechos de imagen.
+4. Añadir *topics* al repositorio (`nextjs`, `gta6`, `leaflet`, `spanish`) y, si se despliega, la URL del sitio en la descripción.

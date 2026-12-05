@@ -104,7 +104,7 @@ Ambos son material de Rockstar y quedan fuera. Lo que se publica pesa **6,3 MB e
 | `LOGOS_GTA/imagen_secundaria_chula.png` | Autoría desconocida | No se publica |
 | Logos GTA6HUB (`LOGOS_GTA/` ×2, `public/assets/brand/`) | Del titular del proyecto | Se publican |
 | Tipografías Archivo, IBM Plex | SIL OFL. `next/font` las descarga al compilar; no están en el repositorio | Sin acción |
-| Código | Sin licencia elegida (todos los derechos reservados por defecto) | Decisión del titular; indicado en el README |
+| Código y documentación | Sin licencia al preparar la publicación; el titular eligió después **MIT** | `LICENSE` añadido. La marca GTA6HUB queda fuera de la licencia (README) |
 
 **Con el repositorio tal cual, la web funciona completa.** Se comprobó con un clon limpio construido solo con los ficheros preparados y `OFFICIAL_MEDIA=off`. En el sitio de las imágenes oficiales aparecen estados editoriales con enlace a la galería de Rockstar.
 

@@ -2,6 +2,7 @@
   "name": "gta6hub",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "GTA6HUB — Plataforma independiente en español dedicada a GTA VI, con mapas, guías, vehículos, personajes, secretos y noticias.",
   "engines": {
     "node": ">=24"
