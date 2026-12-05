@@ -11,12 +11,23 @@ Fecha: 2026-12-05. Detalle de la auditoría previa: [`GITHUB_PREPARATION_AUDIT.m
 | `.gitignore` | **Ampliado**, con las reglas previas conservadas |
 | README y documentación | **Actualizados** |
 | Comprobaciones técnicas | **Superadas**, con un error previo corregido (abajo) |
-| Repositorio Git local | **Creado** en la rama `main`, 251 ficheros preparados |
-| Decisiones del titular | Repositorio **público**; material de Rockstar **fuera**; autor del commit con el **correo privado de GitHub** |
-| Sesión de GitHub | **Pendiente:** GitHub CLI no estaba instalado |
-| Commit inicial y push | **Pendiente** |
-| URL del repositorio | **Pendiente** (`https://github.com/<usuario>/gta6hub` cuando se cree) |
-| Rama principal | `main` |
+| Repositorio Git local | **Creado** en la rama `main` |
+| Decisiones del titular | Repositorio **público**; material de Rockstar **fuera**; autor del commit con el **correo privado de GitHub** (`…@users.noreply.github.com`, configurado solo en este repositorio) |
+| Sesión de GitHub | **Iniciada** con GitHub CLI 2.45.0 (paquete oficial de Ubuntu), protocolo HTTPS. El titular completó el inicio de sesión en el navegador |
+| Repositorio remoto previo | No existía: no se sobrescribió nada |
+| Commit inicial | **`3a776fc`** «Publicación inicial de GTA6HUB»: 251 ficheros |
+| Publicación | **Completada.** Repositorio **público** creado con la descripción indicada y rama `main` subida |
+| URL del repositorio | **https://github.com/armandhdezcamps/gta6hub** |
+| Rama principal | `main` (rama por defecto en GitHub) |
+
+### Verificación después del push
+
+- **Visibilidad:** `PUBLIC`.
+- **Rama por defecto:** `main`.
+- **Commit:** el de `main` en GitHub coincide con el local (`3a776fc…`).
+- **Contenido:** 251 ficheros en el árbol remoto, la misma cifra que en local.
+- **Exclusiones:** ninguna ruta sensible en el árbol remoto (`.env.local`, bases de datos, material de Rockstar, `.claude/`, `node_modules/`), comprobado con la API de GitHub.
+- **Este informe** se añadió después en un segundo commit, sin reescribir la historia.
 
 ## Archivos excluidos por seguridad o licencia
 
@@ -68,9 +79,8 @@ Fecha: 2026-12-05. Detalle de la auditoría previa: [`GITHUB_PREPARATION_AUDIT.m
 
 ## Próximos pasos
 
-1. Instalar GitHub CLI e iniciar sesión (ver el mensaje de esta sesión o el README).
-2. Commit inicial con el correo privado de GitHub y push del repositorio público `gta6hub`.
-3. Elegir una licencia para el código (por ejemplo MIT o AGPL-3.0) y añadir `LICENSE`.
-4. Configurar ESLint (`eslint` + `eslint-config-next`) y una acción de GitHub que ejecute `typecheck` y `build` en cada push.
-5. Activar en GitHub la protección de la rama `main`, el escaneo de secretos (*secret scanning* y *push protection*) y Dependabot.
-6. Mantener `OFFICIAL_MEDIA=off` en cualquier despliegue público hasta decidir los derechos de imagen.
+1. Elegir una licencia para el código (por ejemplo MIT o AGPL-3.0) y añadir `LICENSE`.
+2. Configurar ESLint (`eslint` + `eslint-config-next`) y una acción de GitHub que ejecute `typecheck` y `build` en cada push.
+3. Activar en GitHub la protección de la rama `main`, el escaneo de secretos (*secret scanning* y *push protection*) y Dependabot.
+4. Mantener `OFFICIAL_MEDIA=off` en cualquier despliegue público hasta decidir los derechos de imagen.
+5. Añadir *topics* al repositorio (`nextjs`, `gta6`, `leaflet`, `spanish`) y, si se despliega, la URL del sitio en la descripción.
