@@ -15,8 +15,7 @@
 }
 .credit {
   margin-top: var(--s-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.06em;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
 }

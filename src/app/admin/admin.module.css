@@ -27,10 +27,8 @@
 }
 .navGroup {
   padding: var(--s-4) var(--s-5) var(--s-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
 }
 .navLink {
@@ -109,11 +107,9 @@
   vertical-align: middle;
 }
 .table th {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--fg-subtle);
   border-bottom: var(--border-strong);
 }
@@ -127,10 +123,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
 }
 .status::before {
   content: '';

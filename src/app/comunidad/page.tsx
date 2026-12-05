@@ -45,7 +45,7 @@ export default async function ComunidadPage({ searchParams }: { searchParams: SP
         crumbs={[{ name: 'Comunidad', path: '/comunidad' }]}
         kicker="Foro de jugadores"
         title="Comunidad"
-        lede="Descubrimientos, teorías y preguntas. Si algo se reproduce y se verifica, pasa al archivo de secretos con su etiqueta."
+        lede="Descubrimientos, teorías y preguntas. Si algo se reproduce y se verifica, pasa a la sección de secretos con su etiqueta."
         aside={
           <div className={styles.cta}>
             <Link href={user ? '/comunidad/nuevo' : '/entrar?next=/comunidad/nuevo'} className="btn btn--primary">

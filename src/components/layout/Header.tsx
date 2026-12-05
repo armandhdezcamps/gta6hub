@@ -20,17 +20,10 @@ export async function Header() {
       <div className={styles.strip}>
         <div className={`wrap ${styles.stripInner}`}>
           <p className={styles.stripStatus}>
-            <span className={styles.live} aria-hidden="true" />
-            <span className={styles.long}>GTA VI a la venta desde el 19.11.2026</span>
-            <span className={styles.short}>A la venta</span>
-            <span className={styles.sep} aria-hidden="true">/</span>
-            <span className={styles.platforms}>PS5 · Xbox Series X|S</span>
+            <span className={styles.long}>GTA VI ya está a la venta en PS5 y Xbox Series X|S</span>
+            <span className={styles.short}>GTA VI ya a la venta</span>
           </p>
-          {day > 0 && (
-            <p className={styles.stripDay}>
-              Día <span className="t-num">{day}</span> en Leónida
-            </p>
-          )}
+          {day > 0 && <p className={styles.stripDay}>{day === 1 ? 'Primer día' : `${day} días`} en Leónida</p>}
         </div>
       </div>
       <header className={styles.header}>

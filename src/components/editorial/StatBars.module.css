@@ -9,10 +9,8 @@
   gap: var(--s-4);
 }
 .label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-muted);
 }
 .track {
@@ -35,7 +33,7 @@
   background-image: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--bg) calc(10% - 1px) 10%);
 }
 .value {
-  font-family: var(--font-mono);
+  font-family: var(--font-text);
   font-variant-numeric: tabular-nums;
   font-size: var(--fs-small);
   text-align: right;

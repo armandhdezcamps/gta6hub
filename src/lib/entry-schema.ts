@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { EntryType } from './types';
+import { EVIDENCE_LEVELS, type EntryType } from './types';
 
 /**
  * Validación de la columna JSON `data` según el tipo de entrada.
@@ -66,6 +66,23 @@ export const DATA_SCHEMAS: Record<EntryType, z.ZodType> = {
     mapLabel: z.string().max(120).optional(),
     region: z.string().max(40).optional(),
     note: z.string().max(400).optional(),
+    evidence: z.enum(EVIDENCE_LEVELS).optional(),
+    subcategory: z.string().max(80).optional(),
+    anchor: slug.optional(),
+    coordSource: z
+      .union([
+        z.object({ system: z.literal('poster-5775x7900'), px: z.tuple([z.number().min(0).max(5775), z.number().min(0).max(7900)]) }),
+        z.object({ inheritedFrom: slug }),
+      ])
+      .optional(),
+    points: z
+      .array(z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1), label: z.string().max(80) }))
+      .max(40)
+      .optional(),
+    reference: z.string().max(400).optional(),
+    related: z.array(slug).max(30).optional(),
+    characters: z.array(slug).max(20).optional(),
+    reviewedAt: isoDate.optional(),
   }),
 };
 
@@ -96,7 +113,7 @@ export const DATA_HELP: Record<EntryType, string> = {
     'Estadísticas de 0 a 10 SOLO si se han medido: speed, acceleration, braking, traction, offroad. Si no, null. Indica statsScale y statsConditions al medir. officialCaption: pie de foto oficial que lo identifica.',
   secret: 'caseNumber (EXP-000), region (slug), location (texto), locationSlug (lugar del mapa), discoveredAt (AAAA-MM-DD) y evidence: lista de pruebas.',
   location:
-    'x e y normalizados 0–1 sobre el póster oficial (null si no se conoce). precision: exact|approximate|area|unknown. grid: cuadrícula oficial (p. ej. «G7»). mapLabel: rótulo impreso. Nunca inventes una posición.',
+    'x e y normalizados 0–1 sobre el póster oficial (null si no se conoce). precision: exact|approximate|area|unknown. grid: cuadrícula oficial (p. ej. «G7»). mapLabel: rótulo impreso. evidence: official|visual|community|hypothesis|unverified (si falta, se deduce de la verificación). subcategory: tipo concreto. anchor: slug del barrio cuya posición se hereda (con precision «area»). coordSource: {system, px} o {inheritedFrom}. points: otras posiciones [{x, y, label}]. reference: qué dice la fuente. related / characters: slugs. reviewedAt: AAAA-MM-DD. Nunca inventes una posición.',
 };
 
 const optionalText = (max: number) =>

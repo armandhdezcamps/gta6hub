@@ -8,10 +8,8 @@
 }
 .legend {
   padding-bottom: 12px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
   white-space: nowrap;
 }
@@ -55,7 +53,7 @@
   color: var(--fg-subtle);
 }
 .count {
-  font-family: var(--font-mono);
+  font-family: var(--font-text);
   font-size: 0.7rem;
   color: var(--fg-subtle);
   transform: translateY(-0.35em);

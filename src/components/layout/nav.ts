@@ -10,6 +10,6 @@ export const NAV: NavItem[] = [
   { href: '/guias', label: 'Guías', hint: 'Misiones, rutas y consejos' },
   { href: '/personajes', label: 'Personajes', hint: 'Quién es quién' },
   { href: '/garaje', label: 'Garaje', hint: 'Catálogo y comparador' },
-  { href: '/secretos', label: 'Secretos', hint: 'Expedientes y teorías' },
+  { href: '/secretos', label: 'Secretos', hint: 'Curiosidades y teorías' },
   { href: '/comunidad', label: 'Comunidad', hint: 'Descubrimientos y debate' },
 ];

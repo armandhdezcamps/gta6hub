@@ -75,7 +75,7 @@ export default async function GuidePage({ params }: Props) {
 
         <div className={styles.layout}>
           {toc.length > 0 && (
-            <nav className={styles.toc} aria-label="Índice de la guía">
+            <nav className={styles.toc} aria-label="Apartados de la guía">
               <p className="t-label">En esta guía</p>
               {tocList}
             </nav>
@@ -84,7 +84,7 @@ export default async function GuidePage({ params }: Props) {
           <div>
             {toc.length > 0 && (
               <details className={styles.tocMobile}>
-                <summary>Índice · {toc.length} secciones</summary>
+                <summary>En esta guía ({toc.length} apartados)</summary>
                 {tocList}
               </details>
             )}

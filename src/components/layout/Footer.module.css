@@ -28,10 +28,8 @@
 }
 .colTitle {
   margin-bottom: var(--s-4);
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
 }
 .columns li + li {
@@ -62,7 +60,7 @@
 }
 .legalMeta {
   white-space: nowrap;
-  font-family: var(--font-mono);
+  font-family: var(--font-text);
 }
 @media (max-width: 960px) {
   .top {

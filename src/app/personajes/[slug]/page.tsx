@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getEntriesBySlugs, getEntry, searchEntries } from '@/lib/content';
+import { getEntriesBySlugs, getEntry, listEntries, searchEntries } from '@/lib/content';
 import { loadEntry } from '@/lib/page-data';
 import { renderMarkdown } from '@/lib/markdown';
 import { absoluteUrl, entryMetadata } from '@/lib/seo';
 import { formatDate } from '@/lib/format';
 import { getAsset, isDisplayable } from '@/lib/assets';
 import { entryHref, TYPE_LABELS } from '@/lib/taxonomy';
-import type { CharacterData } from '@/lib/types';
+import type { CharacterData, LocationData } from '@/lib/types';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Photo } from '@/components/media/Photo';
 import { Sources } from '@/components/editorial/Sources';
@@ -36,6 +36,9 @@ export default async function CharacterPage({ params }: Props) {
   const mentions = searchEntries(entry.title, 12)
     .filter((h) => h.type !== 'character' && h.type !== 'location')
     .slice(0, 5);
+  const places = listEntries<LocationData>({ type: 'location', order: 'title', limit: 2000 }).filter(
+    (l) => Array.isArray(l.data.characters) && l.data.characters.includes(entry.slug),
+  );
   const path = entryHref('character', entry.slug);
   const portraitId = d.portrait ?? entry.imageAsset;
   const gallery = (d.gallery ?? []).filter((id) => id !== portraitId && isDisplayable(getAsset(id)));
@@ -110,7 +113,7 @@ export default async function CharacterPage({ params }: Props) {
 
           {d.facts && d.facts.length > 0 && (
             <section className={styles.block} aria-labelledby="confirmado">
-              <h2 id="confirmado" className="t-label">
+              <h2 id="confirmado" className="t-h3">
                 Información confirmada
               </h2>
               <ul role="list" className={styles.facts}>
@@ -125,7 +128,7 @@ export default async function CharacterPage({ params }: Props) {
           )}
 
           <section className={styles.block} aria-labelledby="historia">
-            <h2 id="historia" className="t-label">
+            <h2 id="historia" className="t-h3">
               Biografía
             </h2>
             <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
@@ -133,7 +136,7 @@ export default async function CharacterPage({ params }: Props) {
 
           {relatedChars.length > 0 && (
             <section className={styles.block} aria-labelledby="relaciones">
-              <h2 id="relaciones" className="t-label">
+              <h2 id="relaciones" className="t-h3">
                 Relaciones documentadas
               </h2>
               <ul role="list" className={styles.relations}>
@@ -165,7 +168,7 @@ export default async function CharacterPage({ params }: Props) {
 
           {d.appearances && d.appearances.length > 0 && (
             <section className={styles.block} aria-labelledby="apariciones">
-              <h2 id="apariciones" className="t-label">
+              <h2 id="apariciones" className="t-h3">
                 Apariciones en material oficial
               </h2>
               <ol role="list" className={styles.timeline}>
@@ -179,9 +182,29 @@ export default async function CharacterPage({ params }: Props) {
             </section>
           )}
 
+          {places.length > 0 && (
+            <section className={styles.block} aria-labelledby="lugares">
+              <h2 id="lugares" className="t-h3">
+                Sus lugares en el mapa
+              </h2>
+              <ul role="list">
+                {places.map((l) => (
+                  <li key={l.id} style={{ borderBottom: 'var(--border)', padding: '0.75rem 0' }}>
+                    <Link href={entryHref('location', l.slug)} className="link" style={{ fontWeight: 600 }}>
+                      {l.title}
+                    </Link>
+                    <span className="t-meta" style={{ marginLeft: 12 }}>
+                      {typeof l.data.x === 'number' ? (l.data.subcategory ?? l.category?.name) : 'Sin posición publicada'}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {mentions.length > 0 && (
             <section className={styles.block} aria-labelledby="menciones">
-              <h2 id="menciones" className="t-label">
+              <h2 id="menciones" className="t-h3">
                 Aparece en
               </h2>
               <ul role="list">
@@ -205,7 +228,7 @@ export default async function CharacterPage({ params }: Props) {
 
       {gallery.length > 0 && (
         <section className="wrap section" aria-labelledby="galeria" style={{ paddingTop: 0 }}>
-          <h2 id="galeria" className={`t-label ${styles.indexHead}`}>
+          <h2 id="galeria" className={`t-h3 ${styles.indexHead}`}>
             Galería oficial · {gallery.length} {gallery.length === 1 ? 'imagen' : 'imágenes'}
           </h2>
           <ul role="list" className={styles.gallery}>

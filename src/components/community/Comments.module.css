@@ -11,7 +11,7 @@
   border-bottom: var(--border-strong);
 }
 .count {
-  font-family: var(--font-mono);
+  font-family: var(--font-text);
   font-size: var(--fs-small);
   font-weight: 400;
   color: var(--fg-subtle);
@@ -42,10 +42,8 @@
   font-size: var(--fs-ui);
 }
 .role {
-  font-family: var(--font-mono);
+  font-family: var(--font-text);
   font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   padding: 2px 6px;
   border: 1px solid var(--accent);
   color: var(--accent);
@@ -55,10 +53,8 @@
   gap: var(--s-4);
 }
 .action {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
   padding-block: 6px;
 }

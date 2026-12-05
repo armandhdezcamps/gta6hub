@@ -198,7 +198,7 @@ El contenido inicial procede de fuentes comprobadas:
 
 No hay contenido de demostración ni datos de relleno:
 
-- **Mapa.** 114 puntos tomados de los rótulos del póster oficial, con precisión aproximada (rótulo) o de zona (regiones). Ningún punto se presenta como exacto. Las categorías que requieren verificación en partida (coleccionables, misiones, tiendas…) están vacías y la web lo dice.
+- **Mapa.** 186 lugares con fuente oficial: rótulos, aguas y escudos de carretera leídos sobre el póster oficial, y negocios, garajes y lugares de los personajes que nombra la web oficial. 171 tienen marcador, con precisión aproximada (rótulo) o de zona. Los otros 15 Rockstar los nombra sin decir dónde están, así que van solo en la lista. Ningún punto se presenta como exacto. Cada lugar muestra uno de cinco niveles de evidencia. Las categorías que requieren verificación en partida (coleccionables, misiones, gasolineras, restaurantes…) están vacías y la web lo dice. Detalle: [`docs/LEONIDA_MAP_AUDIT.md`](docs/LEONIDA_MAP_AUDIT.md).
 - **Garaje.** 7 vehículos con nombre oficial. Sin estadísticas ni imágenes hasta que se midan o se documenten. El comparador solo compara datos medidos en la misma escala.
 - **Personajes.** Solo relaciones documentadas, cada una con su fuente.
 

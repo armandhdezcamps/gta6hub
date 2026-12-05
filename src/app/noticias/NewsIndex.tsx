@@ -133,7 +133,7 @@ export function NewsIndex({ category, page }: { category?: { slug: string; name:
           </section>
         ))}
 
-        {rest.some((n) => n.imageAsset) && <p className="t-meta">Imágenes del archivo: Rockstar Games</p>}
+        {rest.some((n) => n.imageAsset) && <p className="t-meta">Imágenes: Rockstar Games</p>}
         <Pagination page={page} pages={pages} base={path} />
       </div>
     </>

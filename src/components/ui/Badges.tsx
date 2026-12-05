@@ -1,5 +1,5 @@
-import type { Spoiler, Verification } from '@/lib/types';
-import { SPOILER_META, VERIFICATION_META } from '@/lib/taxonomy';
+import type { Evidence, Spoiler, Verification } from '@/lib/types';
+import { EVIDENCE_META, SPOILER_META, VERIFICATION_META } from '@/lib/taxonomy';
 import styles from './Badges.module.css';
 
 /**
@@ -30,6 +30,29 @@ export function VerificationBadge({ value, long = false }: { value: Verification
   return (
     <span className={styles.verification} data-v={value} title={meta.description}>
       <Glyph v={value} />
+      <span>{long ? meta.label : meta.short}</span>
+    </span>
+  );
+}
+
+/** Nivel de evidencia del mapa: reutiliza la forma y el color del estado de verificación equivalente. */
+const EVIDENCE_GLYPH: Record<Evidence, Verification> = {
+  official: 'official',
+  visual: 'ingame',
+  community: 'community',
+  hypothesis: 'theory',
+  unverified: 'pending',
+};
+
+export function EvidenceGlyph({ value }: { value: Evidence }) {
+  return <Glyph v={EVIDENCE_GLYPH[value]} />;
+}
+
+export function EvidenceBadge({ value, long = false }: { value: Evidence; long?: boolean }) {
+  const meta = EVIDENCE_META[value];
+  return (
+    <span className={styles.verification} data-v={EVIDENCE_GLYPH[value]} title={meta.description}>
+      <Glyph v={EVIDENCE_GLYPH[value]} />
       <span>{long ? meta.label : meta.short}</span>
     </span>
   );

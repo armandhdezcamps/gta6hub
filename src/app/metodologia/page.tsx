@@ -40,7 +40,7 @@ export default function MetodologiaPage() {
           </ul>
           <h2>Fuentes</h2>
           <p>
-            Cada noticia y cada expediente cita sus fuentes al final. Damos prioridad a los canales oficiales de Rockstar Games (su Newswire y la web
+            Cada noticia y cada secreto cita sus fuentes al final. Damos prioridad a los canales oficiales de Rockstar Games (su Newswire y la web
             oficial del juego). Cuando un dato procede de la prensa o de documentación comunitaria, lo decimos y lo etiquetamos según el grado de
             confirmación.
           </p>

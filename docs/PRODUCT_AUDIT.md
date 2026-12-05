@@ -1,5 +1,7 @@
 # Auditoría de producto
 
+> **Actualización 5.0 (2026-12-05):** el mapa pasa de 114 a 186 lugares (171 con marcador y 15 sin posición publicada), con nuevas categorías (aguas, carreteras, ocio, lugares de los personajes) y garajes, tiendas y actividades que nombra la web oficial. Las cifras de 114 de este documento son las de la auditoría 4.0. Detalle actual en [`LEONIDA_MAP_AUDIT.md`](LEONIDA_MAP_AUDIT.md).
+
 Fecha: 2026-12-05. Punto de partida: `cd5201d` (publicado en GitHub). Esta fase no reconstruye nada. Audita el producto, corrige lo urgente (P0/P1) y deja el resto priorizado en [`ROADMAP.md`](ROADMAP.md).
 
 Auditorías de detalle:

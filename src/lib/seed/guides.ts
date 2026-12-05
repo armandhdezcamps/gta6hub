@@ -152,7 +152,7 @@ El panel del mapa muestra en todo momento cuántos lugares has visitado y cuánt
 
 ## Favoritos
 
-Guías, personajes, vehículos y expedientes de secretos pueden guardarse como favoritos. Los tienes todos reunidos en tu [perfil](/perfil).
+Guías, personajes, vehículos y secretos pueden guardarse como favoritos. Los tienes todos reunidos en tu [perfil](/perfil).
 
 ## Tu checklist
 

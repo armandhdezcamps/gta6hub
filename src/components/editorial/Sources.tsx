@@ -41,7 +41,7 @@ export function Sources({
         <ol role="list">
           {sources.map((s, i) => (
             <li key={i} className={styles.item}>
-              <span className={styles.num}>{String(i + 1).padStart(2, '0')}</span>
+              <span className={styles.num}>{i + 1}</span>
               <span className={styles.body}>
                 {s.url ? (
                   <a href={s.url} target="_blank" rel="noopener noreferrer" className={styles.link}>

@@ -20,10 +20,8 @@
 }
 .stats dt {
   min-height: 2.8em;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
 }
 .stats dd {

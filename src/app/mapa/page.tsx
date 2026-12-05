@@ -4,9 +4,9 @@ import { pageMetadata } from '@/lib/seo';
 import { MapPage } from './MapPage';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Mapa de GTA 6 interactivo: Leónida, regiones y coleccionables',
+  title: 'Mapa interactivo de GTA 6: Leónida lugar a lugar',
   description:
-    'Mapa interactivo de GTA VI con las seis regiones de Leónida: Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia y Mount Kalaga. Filtros, búsqueda y seguimiento de progreso.',
+    'Mapa interactivo de GTA VI sobre el póster oficial de Leónida: las seis regiones, barrios, aguas, carreteras y negocios con su fuente y su nivel de evidencia. Filtros, búsqueda y seguimiento de progreso.',
   path: '/mapa',
   kicker: 'Mapa',
 });

@@ -61,9 +61,8 @@
   z-index: 2;
   top: 10px;
   left: 12px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.12em;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: rgb(22 23 27 / 0.55);
 }
 .itemHead {
@@ -111,10 +110,8 @@
   color: color-mix(in oklab, var(--fg) 82%, transparent);
 }
 .plateNote {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
 }
 .itemLink:hover .plate {
@@ -125,10 +122,8 @@
   color: var(--fg-muted);
 }
 .statsState {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
 }
 .ledger {
@@ -146,10 +141,8 @@
   border-left: var(--border);
 }
 .ledger dt {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
 }
 .ledger dd {
@@ -212,10 +205,8 @@
   padding-right: var(--s-4);
 }
 .specTable dt {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
 }
 .specTable dd {
@@ -247,11 +238,9 @@
   width: 170px;
 }
 .compareTable tbody th {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--fg-subtle);
 }
 .colHead {
@@ -288,7 +277,7 @@
   font-weight: 700;
 }
 .barValue {
-  font-family: var(--font-mono);
+  font-family: var(--font-text);
   font-size: var(--fs-small);
   text-align: right;
 }
@@ -361,9 +350,7 @@
   }
 }
 .pendingCell {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
 }

@@ -47,7 +47,7 @@ export default async function BuscarPage({ searchParams }: { searchParams: SP })
         )}
         {groups.map((g) => (
           <section key={g.type} className={styles.group} aria-labelledby={`g-${g.type}`}>
-            <h2 id={`g-${g.type}`} className="t-label">
+            <h2 id={`g-${g.type}`} className="t-h3">
               {TYPE_LABELS[g.type].plural} · {g.items.length}
             </h2>
             <ol role="list">

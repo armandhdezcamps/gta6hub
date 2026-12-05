@@ -14,9 +14,9 @@ import { JsonLd } from '@/components/ui/JsonLd';
 import styles from './secretos.module.css';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Secretos de GTA 6: easter eggs, curiosidades y teorías verificadas',
+  title: 'Secretos de GTA 6: easter eggs, curiosidades y teorías',
   description:
-    'Archivo de secretos y descubrimientos de GTA VI, cada uno con imagen, localización, fecha, fuente y nivel de verificación: oficial, verificado en el juego, comunidad, teoría o pendiente.',
+    'Secretos y descubrimientos de GTA VI, cada uno con imagen, localización, fecha, fuente y nivel de verificación: oficial, verificado en el juego, comunidad, teoría o pendiente.',
   path: '/secretos',
   kicker: 'Secretos',
 });
@@ -41,9 +41,9 @@ export default async function SecretosPage({ searchParams }: { searchParams: SP 
       <JsonLd data={collectionJsonLd('Secretos de GTA VI', '/secretos', items)} />
       <SectionMasthead
         crumbs={[{ name: 'Secretos', path: '/secretos' }]}
-        kicker="Archivo de expedientes"
+        kicker="Curiosidades, misterios y teorías"
         title="Secretos y teorías"
-        lede="Easter eggs, curiosidades, referencias y misterios de Leónida. La etiqueta de cada expediente dice cuánto sabemos de verdad."
+        lede="Easter eggs, curiosidades, referencias y misterios de Leónida. La etiqueta de cada uno dice cuánto sabemos de verdad."
         aside={
           <dl className={styles.legend}>
             {VERIFICATIONS.map((v) => (
@@ -82,13 +82,13 @@ export default async function SecretosPage({ searchParams }: { searchParams: SP 
 
       <div className={`wrap ${styles.body}`}>
         {items.length === 0 ? (
-          <EmptyState title="No hay expedientes con estos filtros" action={{ href: '/secretos', label: 'Ver todo el archivo' }}>
+          <EmptyState title="No hay secretos con estos filtros" action={{ href: '/secretos', label: 'Ver todos los secretos' }}>
             <p>
               ¿Has encontrado algo? Compártelo en{' '}
               <Link href="/comunidad/nuevo" className="link">
                 Comunidad
               </Link>{' '}
-              como descubrimiento. Si varios jugadores lo reproducen, lo revisamos y lo archivamos aquí.
+              como descubrimiento. Si varios jugadores lo reproducen, lo revisamos y lo publicamos aquí.
             </p>
           </EmptyState>
         ) : (
@@ -98,8 +98,7 @@ export default async function SecretosPage({ searchParams }: { searchParams: SP 
                 <Link href={entryHref('secret', s.slug)} className={styles.file} data-v={s.verification}>
                   {s.spoiler !== 'major' && <Cover entry={s} ratio="16 / 9" sizes="(min-width: 960px) 45vw, 100vw" />}
                   <span className={styles.fileMeta}>
-                    <span className={styles.fileNum}>{s.data.caseNumber}</span>
-                    <span className="t-meta">{s.category?.name}</span>
+                    <span className="t-kicker t-kicker--accent">{s.category?.name}</span>
                   </span>
                   <span className={`${styles.fileTitle} headline-link`}>{s.title}</span>
                   <span className={styles.fileExcerpt}>{s.excerpt}</span>

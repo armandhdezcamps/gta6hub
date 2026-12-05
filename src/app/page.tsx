@@ -43,12 +43,16 @@ export default async function HomePage() {
   const guideCats = getCategories('guide');
   const characters = listEntries<CharacterData>({ type: 'character', order: 'position', limit: 8 });
   const secrets = listEntries<SecretData>({ type: 'secret', limit: 4 });
-  const locations = listEntries<LocationData>({ type: 'location', limit: 1000 });
+  const locations = listEntries<LocationData>({ type: 'location', limit: 2000 });
   const regions = REGIONS.map((r) => locations.find((l) => l.slug === r.slug)).filter((r): r is NonNullable<typeof r> => !!r);
+  const positioned = locations.filter((l) => typeof l.data.x === 'number').length;
+  const mapCats = getCategories('location')
+    .filter((c) => c.count > 0)
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 6);
   const vehicles = listEntries<VehicleData>({ type: 'vehicle', order: 'title', limit: 8 });
   const posts = listPosts({ sort: 'top', limit: 5, viewerId: user?.id });
   const { entries: popular, byViews } = mostRead(5);
-  const today = new Date().toISOString();
   const heroVisible = isDisplayable(getAsset(HERO.desktop));
   const mapVisible = isDisplayable(getAsset('leonida-map-poster'));
   const gallery = GALLERY.filter((g) => isDisplayable(getAsset(g.id)));
@@ -76,17 +80,16 @@ export default async function HomePage() {
         )}
         {heroVisible && <p className={styles.coverCredit}>Ilustración oficial · Imagen: Rockstar Games</p>}
         <div className={`wrap ${styles.coverInner}`}>
-          <p className={styles.coverDateline}>
-            <span>Edición del {formatDate(today)}</span>
-            <span aria-hidden="true">/</span>
-            <span>GTA VI · PS5 y Xbox Series X|S</span>
-          </p>
+          <p className={styles.coverDateline}>GTA VI · A la venta en PS5 y Xbox Series X|S</p>
           <h1 id="hero-title" className={styles.coverTitle}>
             Leónida,
             <span className={styles.coverTitleSoft}> a fondo.</span>
           </h1>
           <p className={styles.coverLead}>
             El mapa oficial del estado, las guías y el contexto para recorrerlo. Cada dato con su fuente y su nivel de verificación.
+          </p>
+          <p className={styles.coverFacts}>
+            Salió el 19 de noviembre de 2026 · Protagonistas: Jason Duval y Lucia Caminos · Versión de PC sin fecha oficial
           </p>
           <div className={styles.coverActions}>
             <Link href="/mapa" className="btn btn--primary">
@@ -99,33 +102,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <div className={styles.factsBand}>
-        <dl className={`wrap ${styles.facts}`}>
-          <div>
-            <dt>A la venta</dt>
-            <dd>19 de noviembre de 2026</dd>
-          </div>
-          <div>
-            <dt>Protagonistas</dt>
-            <dd>Jason Duval · Lucia Caminos</dd>
-          </div>
-          <div>
-            <dt>En el mapa</dt>
-            <dd>{locations.length} lugares rotulados</dd>
-          </div>
-          <div>
-            <dt>Versión de PC</dt>
-            <dd>Sin fecha oficial</dd>
-          </div>
-        </dl>
-      </div>
 
       {/* ============ ACTUALIDAD ============ */}
       {lead && (
         <section className="section" aria-labelledby="actualidad">
           <div className="wrap">
             <header className={styles.sectionHead}>
-              <h2 id="actualidad" className="t-label">
+              <h2 id="actualidad" className={styles.sectionTitle}>
                 Actualidad
               </h2>
               <Link href="/noticias" className="link-arrow">
@@ -177,7 +160,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ============ ATLAS: el mapa oficial ============ */}
+      {/* ============ EL MAPA ============ */}
       <section className={`surface-night ${styles.atlas}`} aria-labelledby="atlas-band">
         <div className={`wrap ${styles.atlasGrid}`}>
           <Link href="/mapa" className={styles.atlasMap} aria-label="Abrir el mapa oficial de Leónida">
@@ -190,27 +173,33 @@ export default async function HomePage() {
                 sizes="(min-width: 1080px) 46vw, 100vw"
               />
             ) : (
-              <span className={styles.atlasPlaceholder}>Mapa oficial · pendiente de permisos</span>
+              <span className={styles.atlasPlaceholder}>Mapa oficial de Leónida: imagen pendiente de permisos</span>
             )}
             <span className={styles.atlasCta}>
               Explorar <Icon name="arrowUpRight" size={16} />
             </span>
           </Link>
           <div className={styles.atlasCopy}>
-            <p className="t-label">Atlas</p>
+            <p className="t-kicker t-kicker--accent">El mapa</p>
             <h2 id="atlas-band" className={`t-display ${styles.atlasTitle}`}>
-              El mapa oficial, navegable.
+              Todo Leónida, en un solo mapa.
             </h2>
             <p className="t-lead">
-              El póster de Rockstar a máxima resolución, con {locations.length} lugares rotulados y su cuadrícula. Marca lo que visitas y sigue tu
-              progreso.
+              El póster oficial de Rockstar a máxima resolución, con {positioned} lugares situados y {locations.length - positioned} que Rockstar nombra sin
+              decir dónde están. Cada uno, con su fuente y su nivel de evidencia.
             </p>
-            <ol role="list" className={styles.regionIndex}>
+            <ul role="list" className={styles.atlasStats} aria-label="Lugares por tipo">
+              {mapCats.map((c) => (
+                <li key={c.slug}>
+                  <span className="t-num">{c.count}</span> {c.name.toLowerCase()}
+                </li>
+              ))}
+            </ul>
+            <ol role="list" className={styles.regionIndex} aria-label="Regiones">
               {regions.map((r) => (
                 <li key={r.id}>
                   <Link href={entryHref('location', r.slug)} className={styles.regionRow}>
                     <span className={styles.regionName}>{r.title}</span>
-                    <span className={styles.regionRef}>{r.data.grid ?? '—'}</span>
                     <Icon name="arrowUpRight" size={18} className={styles.regionArrow} />
                   </Link>
                 </li>
@@ -225,7 +214,7 @@ export default async function HomePage() {
         <section className="section" aria-labelledby="galeria">
           <div className="wrap">
             <header className={styles.sectionHead}>
-              <h2 id="galeria" className="t-label">
+              <h2 id="galeria" className={styles.sectionTitle}>
                 Leónida en imágenes
               </h2>
               <a href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener noreferrer" className="link-arrow">
@@ -260,9 +249,9 @@ export default async function HomePage() {
       <section className={`section ${styles.guidesSection}`} aria-labelledby="guias">
         <div className="wrap">
           <header className={styles.sectionHead}>
-            <h2 id="guias" className="t-label">
-              Guías
-            </h2>
+            <h2 id="guias" className={styles.sectionTitle}>
+                Guías
+              </h2>
             <Link href="/guias" className="link-arrow">
               Todas las guías <Icon name="arrowRight" size={14} />
             </Link>
@@ -306,18 +295,17 @@ export default async function HomePage() {
                 ))}
               </ul>
               <div>
-                <p className="t-label">Índice de secciones</p>
-                <ol role="list" className={styles.toc}>
+                <p className={styles.topicsHead}>Por temas</p>
+                <ul role="list" className={styles.topics}>
                   {guideCats.map((c) => (
                     <li key={c.id}>
-                      <Link href={`/guias/categoria/${c.slug}`} className={styles.tocRow}>
-                        <span className={styles.tocName}>{c.name}</span>
-                        <span className={styles.tocDots} aria-hidden="true" />
-                        <span className={styles.tocCount}>{c.count > 0 ? c.count : 'En preparación'}</span>
+                      <Link href={`/guias/categoria/${c.slug}`} className={styles.topic} data-empty={c.count === 0 || undefined}>
+                        {c.name}
+                        <span className={styles.topicCount}>{c.count > 0 ? c.count : 'pronto'}</span>
                       </Link>
                     </li>
                   ))}
-                </ol>
+                </ul>
               </div>
             </div>
           </div>
@@ -328,9 +316,9 @@ export default async function HomePage() {
       <section className={`section ${styles.peopleSection}`} aria-labelledby="personajes">
         <div className="wrap">
           <header className={styles.sectionHead}>
-            <h2 id="personajes" className="t-label">
-              Quién es quién
-            </h2>
+            <h2 id="personajes" className={styles.sectionTitle}>
+                Quién es quién
+              </h2>
             <Link href="/personajes" className="link-arrow">
               Enciclopedia de personajes <Icon name="arrowRight" size={14} />
             </Link>
@@ -362,7 +350,7 @@ export default async function HomePage() {
         <section className={`surface-paper ${styles.garage}`} aria-labelledby="garaje">
           <div className={`wrap ${styles.garageGrid}`}>
             <div className={styles.garageCopy}>
-              <p className="t-label">Garaje</p>
+              <p className="t-kicker t-kicker--accent">Garaje</p>
               <h2 id="garaje" className={`t-display ${styles.garageTitle}`}>
                 Solo vehículos con nombre oficial.
               </h2>
@@ -393,11 +381,11 @@ export default async function HomePage() {
       <section className="section" aria-labelledby="secretos">
         <div className="wrap">
           <header className={styles.sectionHead}>
-            <h2 id="secretos" className="t-label">
-              Descubrimientos
-            </h2>
+            <h2 id="secretos" className={styles.sectionTitle}>
+                Secretos y curiosidades
+              </h2>
             <Link href="/secretos" className="link-arrow">
-              Archivo completo <Icon name="arrowRight" size={14} />
+              Todos los secretos <Icon name="arrowRight" size={14} />
             </Link>
           </header>
           <div className={styles.secretsGrid}>
@@ -420,7 +408,7 @@ export default async function HomePage() {
                       <Cover entry={s} ratio="4 / 3" sizes="140px" credit="none" />
                     </span>
                     <span className={styles.caseBody}>
-                      <span className={styles.caseNum}>{s.data.caseNumber}</span>
+                      <span className="t-meta">{s.category?.name}</span>
                       <span className={`${styles.caseTitle} headline-link`}>{s.title}</span>
                       <VerificationBadge value={s.verification} />
                     </span>
@@ -437,7 +425,7 @@ export default async function HomePage() {
         <div className={`wrap ${styles.lastGrid}`}>
           <div>
             <header className={styles.sectionHead}>
-              <h2 className="t-label">Desde la comunidad</h2>
+              <h2 className={styles.sectionTitle}>Desde la comunidad</h2>
               <Link href="/comunidad" className="link-arrow">
                 Ir a comunidad <Icon name="arrowRight" size={14} />
               </Link>
@@ -478,7 +466,7 @@ export default async function HomePage() {
           </div>
           <aside aria-labelledby="mas-leido">
             <header className={styles.sectionHead}>
-              <h2 id="mas-leido" className="t-label">
+              <h2 id="mas-leido" className={styles.sectionTitle}>
                 {byViews ? 'Lo más leído' : 'Selección de la redacción'}
               </h2>
             </header>
@@ -486,7 +474,7 @@ export default async function HomePage() {
               {popular.map((e, i) => (
                 <li key={e.id}>
                   <Link href={entryHref(e.type, e.slug)} className={styles.popularRow}>
-                    <span className={styles.popularNum}>{String(i + 1).padStart(2, '0')}</span>
+                    <span className={styles.popularNum}>{i + 1}</span>
                     <span>
                       <span className="t-meta">{TYPE_LABELS[e.type].singular}</span>
                       <span className={`${styles.popularTitle} headline-link`}>{e.title}</span>

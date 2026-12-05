@@ -1,61 +1,143 @@
 .below {
   padding-block: var(--s-6) var(--section);
 }
-.belowGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-  gap: clamp(2rem, 1rem + 4vw, 6rem);
+.intro,
+.focus {
   margin-top: var(--s-7);
 }
-.about {
+.intro {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 48rem;
+}
+.eyebrow {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--c-magenta);
+}
+.title {
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-stretch: 112%;
+  font-size: var(--fs-h1);
+  line-height: 1;
+  letter-spacing: var(--tr-heading);
+}
+.focus {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(2rem, 1rem + 4vw, 6rem);
+}
+.focusMain {
   display: grid;
   align-content: start;
-  gap: var(--s-5);
+  gap: var(--s-4);
 }
-.regionList {
-  border-top: var(--border-strong);
+.focusFacts {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-4);
+  padding-top: var(--s-2);
 }
-.method {
+.facts {
   display: grid;
   gap: var(--s-3);
-  border-top: var(--border-strong);
+  width: 100%;
   padding-top: var(--s-4);
-}
-.method > div {
-  display: grid;
-  grid-template-columns: 8.5rem 1fr;
-  gap: var(--s-4);
+  border-top: var(--border-strong);
   font-size: var(--fs-small);
 }
-.method dt {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
-  color: var(--fg-subtle);
-  padding-top: 2px;
+.facts > div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: var(--s-3);
 }
-.method dd {
+.facts dt,
+.factsHead {
+  color: var(--fg-subtle);
+}
+.facts dd {
   color: var(--fg-muted);
+}
+.sources {
+  display: grid;
+  gap: var(--s-2);
+  width: 100%;
+  font-size: var(--fs-small);
+}
+.sources ul {
+  display: grid;
+  gap: var(--s-3);
+}
+.sourceEvidence {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: var(--fg-subtle);
+}
+
+/* Método: cuatro bloques de texto, sin aspecto de ficha técnica */
+.method {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-6);
+  margin-top: var(--s-8);
+  padding-top: var(--s-5);
+  border-top: var(--border-strong);
+}
+.methodBlock {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+.methodTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 105%;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  color: var(--fg);
+}
+.statList {
+  display: grid;
+  gap: 6px;
+}
+.statList :global(.t-num) {
+  display: inline-block;
+  min-width: 2.2em;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.regionList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--s-6);
+  margin-top: var(--s-8);
+  border-top: var(--border-strong);
 }
 .regionItem {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr) auto;
-  gap: var(--s-4);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px var(--s-4);
   align-items: baseline;
   padding-block: var(--s-4);
   border-bottom: var(--border);
 }
-.regionItem > span:nth-child(2) {
-  display: grid;
-  gap: 2px;
+.regionItem > svg {
+  grid-row: 1;
+  grid-column: 2;
+}
+.regionText {
+  grid-column: 1 / -1;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
 }
 .regionItem:hover .regionName {
-  color: var(--c-magenta);
-}
-.regionCode {
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
   color: var(--c-magenta);
 }
 .regionName {
@@ -69,13 +151,23 @@
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s-6);
+  gap: var(--s-4) var(--s-6);
   margin-top: var(--s-7);
   padding-top: var(--s-4);
   border-top: var(--border);
 }
-@media (max-width: 960px) {
-  .belowGrid {
+@media (max-width: 1100px) {
+  .method {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .regionList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .focus,
+  .method,
+  .regionList {
     grid-template-columns: minmax(0, 1fr);
   }
 }

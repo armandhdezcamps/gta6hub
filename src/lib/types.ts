@@ -105,6 +105,13 @@ export type Precision = (typeof PRECISIONS)[number];
  * Localización sobre el mapa oficial de Leónida.
  * x/y normalizados 0..1 respecto al póster oficial (null = posición pendiente).
  */
+/**
+ * Nivel de evidencia de un lugar del mapa (cinco niveles que nunca se mezclan).
+ * Si una entrada no lo fija, se deduce de su verificación (ver `evidenceOf` en taxonomy).
+ */
+export const EVIDENCE_LEVELS = ['official', 'visual', 'community', 'hypothesis', 'unverified'] as const;
+export type Evidence = (typeof EVIDENCE_LEVELS)[number];
+
 export interface LocationData {
   x: number | null;
   y: number | null;
@@ -113,8 +120,26 @@ export interface LocationData {
   grid?: string;
   /** Rótulo tal y como aparece impreso en el mapa oficial. */
   mapLabel?: string;
+  /** Slug de la región de Rockstar, solo si una fuente lo documenta. */
   region?: string;
   note?: string;
+  evidence?: Evidence;
+  /** Tipo concreto dentro de la categoría: «Bahía», «Tienda de ropa», «Interestatal»… */
+  subcategory?: string;
+  /** Lugar cuyo rótulo presta la posición (precisión «zona»): la fuente nombra el barrio, no la dirección. */
+  anchor?: string;
+  /** Procedencia de la coordenada: píxel original en el póster imprimible o lugar del que se hereda. */
+  coordSource?: { system: 'poster-5775x7900'; px: [number, number] } | { inheritedFrom: string };
+  /** Otras posiciones del mismo elemento (p. ej. escudos de una carretera). */
+  points?: { x: number; y: number; label: string }[];
+  /** Referencia documental concreta: qué dice la fuente y dónde. */
+  reference?: string;
+  /** Lugares relacionados por la fuente (slugs de location). */
+  related?: string[];
+  /** Personajes relacionados por la fuente (slugs de character). */
+  characters?: string[];
+  /** Última revisión editorial (AAAA-MM-DD). */
+  reviewedAt?: string;
 }
 
 export interface GuideData {

@@ -24,7 +24,7 @@
   border-color: var(--accent);
 }
 .score {
-  font-family: var(--font-mono);
+  font-family: var(--font-text);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   font-size: 1rem;

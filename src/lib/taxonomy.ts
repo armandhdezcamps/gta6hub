@@ -1,4 +1,4 @@
-import type { EntryType, MarkKind, Role, Spoiler, Verification } from './types';
+import type { EntryType, Evidence, MarkKind, Role, Spoiler, Verification } from './types';
 
 /** Rutas públicas por tipo de contenido. Fuente única para enlaces, sitemap y breadcrumbs. */
 export const TYPE_ROUTES: Record<EntryType, string> = {
@@ -15,7 +15,7 @@ export const TYPE_LABELS: Record<EntryType, { singular: string; plural: string }
   guide: { singular: 'Guía', plural: 'Guías' },
   character: { singular: 'Personaje', plural: 'Personajes' },
   vehicle: { singular: 'Vehículo', plural: 'Garaje' },
-  secret: { singular: 'Expediente', plural: 'Secretos' },
+  secret: { singular: 'Secreto', plural: 'Secretos' },
   location: { singular: 'Localización', plural: 'Mapa' },
 };
 
@@ -61,6 +61,51 @@ export const PRECISION_META: Record<'exact' | 'approximate' | 'area' | 'unknown'
   area: { label: 'Zona general', description: 'Solo se conoce el área (condado, región o grupo de islas).' },
   unknown: { label: 'Sin posición', description: 'El lugar está documentado, pero su ubicación aún no.' },
 };
+
+/**
+ * Cinco niveles de evidencia para el mapa. Nunca se mezclan: cada lugar lleva uno y se muestra.
+ * El orden es de más a menos sólido.
+ */
+export const EVIDENCE_META: Record<Evidence, { label: string; short: string; description: string }> = {
+  official: {
+    label: 'Confirmado oficialmente',
+    short: 'Oficial',
+    description: 'Rockstar lo nombra o lo rotula: mapa oficial, web del juego, Newswire o material de prensa.',
+  },
+  visual: {
+    label: 'Identificado visualmente con evidencia',
+    short: 'Identificado',
+    description: 'Se ve en una captura, un tráiler o en partida, y la evidencia (imagen o minuto) queda registrada.',
+  },
+  community: {
+    label: 'Identificación comunitaria bien fundamentada',
+    short: 'Comunidad',
+    description: 'Lo documenta una fuente comunitaria identificada, con su evidencia. Ni Rockstar ni la redacción lo han confirmado.',
+  },
+  hypothesis: {
+    label: 'Hipótesis',
+    short: 'Hipótesis',
+    description: 'Interpretación razonada sin confirmar. Se presenta como hipótesis, nunca como un hecho.',
+  },
+  unverified: {
+    label: 'Sin verificar',
+    short: 'Sin verificar',
+    description: 'Dato recibido que todavía no se ha podido comprobar.',
+  },
+};
+
+const EVIDENCE_FROM_VERIFICATION: Record<Verification, Evidence> = {
+  official: 'official',
+  ingame: 'visual',
+  community: 'community',
+  theory: 'hypothesis',
+  pending: 'unverified',
+};
+
+/** Nivel de evidencia de un lugar: el fijado en sus datos o, si no lo tiene, el que corresponde a su verificación. */
+export function evidenceOf(verification: Verification, data?: { evidence?: Evidence } | null): Evidence {
+  return data?.evidence ?? EVIDENCE_FROM_VERIFICATION[verification];
+}
 
 export const SPOILER_META: Record<Spoiler, { label: string; description: string }> = {
   none: { label: 'Sin spoilers', description: 'No revela nada de la historia.' },

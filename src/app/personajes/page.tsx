@@ -62,7 +62,7 @@ export default function PersonajesPage() {
       </section>
 
       <section className="wrap section" aria-labelledby="reparto" style={{ paddingTop: 0 }}>
-        <h2 id="reparto" className={`t-label ${styles.indexHead}`}>
+        <h2 id="reparto" className={`t-h3 ${styles.indexHead}`}>
           Reparto · {secondary.length} personajes presentados por Rockstar
         </h2>
         <ol role="list" className={styles.cast}>

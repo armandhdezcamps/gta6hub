@@ -65,11 +65,9 @@
   top: calc(var(--header-h) + var(--s-4));
   align-self: start;
   padding-top: var(--s-5);
-  font-family: var(--font-mono);
+  font-family: var(--font-text);
   font-size: var(--fs-small);
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--fg-muted);
 }
 .timeline > li + li {
@@ -168,10 +166,8 @@
   border-bottom: var(--border);
 }
 .byline dt {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
 }
 .byline dd {

@@ -12,10 +12,8 @@
   align-items: center;
   gap: var(--s-2);
   min-height: 44px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
 }
 .step[aria-disabled='true'] {
   color: var(--fg-subtle);
@@ -35,7 +33,7 @@
   place-items: center;
   min-width: 40px;
   height: 40px;
-  font-family: var(--font-mono);
+  font-family: var(--font-text);
   font-size: var(--fs-small);
   color: var(--fg-muted);
 }

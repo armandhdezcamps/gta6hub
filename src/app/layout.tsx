@@ -11,7 +11,7 @@ import { SOCIAL_COVER } from '@/lib/brand';
 import './globals.css';
 
 /* Tres familias (licencia SIL Open Font License, servidas localmente por next/font):
-   Archivo (titulares, eje de anchura) · IBM Plex Sans (texto, interfaz y cursivas) · IBM Plex Mono (etiquetas y datos) */
+   Archivo (titulares, eje de anchura) · IBM Plex Sans (texto, interfaz y cursivas) · IBM Plex Mono (solo código, atajos de teclado y campos técnicos del panel) */
 const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' });
 const plex = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], style: ['normal', 'italic'], variable: '--font-plex', display: 'swap' });
 const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-plex-mono', display: 'swap' });

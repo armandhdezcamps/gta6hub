@@ -12,7 +12,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Sources } from '@/components/editorial/Sources';
 import { Cover } from '@/components/editorial/Cover';
 import { PreviewBanner } from '@/components/editorial/PreviewBanner';
-import { SpoilerBadge } from '@/components/ui/Badges';
+import { SpoilerBadge, VerificationBadge } from '@/components/ui/Badges';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { MarkButton } from '@/components/ui/MarkButton';
 import { Comments } from '@/components/community/Comments';
@@ -40,8 +40,8 @@ export default async function SecretPage({ params }: Props) {
     <>
       {d.evidence && d.evidence.length > 0 && (
         <section className="stack" aria-labelledby="pruebas">
-          <h2 id="pruebas" className="t-label">
-            Pruebas y fuentes del expediente
+          <h2 id="pruebas" className="t-h3">
+            Pruebas y fuentes
           </h2>
           <ol role="list" className={styles.evidence}>
             {d.evidence.map((e, i) => (
@@ -69,7 +69,8 @@ export default async function SecretPage({ params }: Props) {
         <header className={styles.dossierHead}>
           <div className="stack" style={{ ['--stack' as string]: '1.25rem' }}>
             <div className="cluster">
-              <p className="t-kicker">{entry.category?.name}</p>
+              <p className="t-kicker t-kicker--accent">{entry.category?.name}</p>
+              <VerificationBadge value={entry.verification} long />
               <SpoilerBadge value={entry.spoiler} />
               <span className="t-meta">Actualizado el {formatDate(entry.updatedAt)}</span>
             </div>
@@ -79,10 +80,6 @@ export default async function SecretPage({ params }: Props) {
             <p className="t-standfirst" style={{ maxWidth: '42ch' }}>
               {entry.excerpt}
             </p>
-          </div>
-          <div className={styles.stamp} data-v={entry.verification} role="img" aria-label={`Estado: ${VERIFICATION_META[entry.verification].label}`}>
-            <span className={styles.stampCase}>{d.caseNumber}</span>
-            <span className={styles.stampLabel}>{VERIFICATION_META[entry.verification].label}</span>
           </div>
         </header>
 
@@ -94,7 +91,7 @@ export default async function SecretPage({ params }: Props) {
                   <span className="t-kicker" style={{ color: 'var(--warn)' }}>
                     Contiene spoilers importantes
                   </span>
-                  <span className="t-h3">Pulsa para abrir el expediente</span>
+                  <span className="t-h3">Pulsa para leerlo</span>
                   <span className="t-small t-muted">{SPOILER_META.major.description}</span>
                 </summary>
                 <div className={styles.gateBody}>{content}</div>
@@ -111,13 +108,9 @@ export default async function SecretPage({ params }: Props) {
               </div>
             )}
           </div>
-          <aside className="stack" style={{ ['--stack' as string]: '2rem' }} aria-label="Información del expediente">
+          <aside className="stack" style={{ ['--stack' as string]: '2rem' }} aria-label="Datos del secreto">
             {!gated && <Cover entry={entry} ratio="4 / 3" showCredit sizes="(min-width: 960px) 35vw, 100vw" />}
             <dl className={styles.fileCard}>
-              <div>
-                <dt>Expediente</dt>
-                <dd>{d.caseNumber ?? '—'}</dd>
-              </div>
               <div>
                 <dt>Estado</dt>
                 <dd>{VERIFICATION_META[entry.verification].label}</dd>
@@ -141,7 +134,7 @@ export default async function SecretPage({ params }: Props) {
                 </div>
               )}
               <div>
-                <dt>Coordenadas</dt>
+                <dt>En el mapa</dt>
                 <dd>
                   {place?.data.grid
                     ? `Cuadrícula ${place.data.grid} · ${PRECISION_META[place.data.precision].label.toLowerCase()}`
@@ -167,7 +160,7 @@ export default async function SecretPage({ params }: Props) {
             <MarkButton entryId={entry.id} kind="favorite" size="sm" />
             {related.length > 0 && (
               <div className="stack" style={{ ['--stack' as string]: '0.6rem' }}>
-                <p className="t-label">Otros expedientes</p>
+                <p className="t-label">Otros secretos</p>
                 {related.map((r) => (
                   <Link key={r.id} href={entryHref('secret', r.slug)} className="link" style={{ display: 'block', fontWeight: 600 }}>
                     {r.title}

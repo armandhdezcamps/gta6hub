@@ -134,10 +134,8 @@
 .resultType {
   grid-row: span 2;
   padding-top: 4px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
 }
 .resultTitle {

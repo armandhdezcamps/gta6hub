@@ -82,7 +82,7 @@ export default async function GarajePage({ searchParams }: { searchParams: SP })
           crumbs={[{ name: 'Garaje', path: '/garaje' }]}
           kicker="Catálogo de vehículos"
           title="El garaje"
-          lede="Solo vehículos con nombre oficial: cada ficha cita el pie de foto o el anuncio de Rockstar que lo identifica. El rendimiento se publicará cuando lo midamos en partida, con el mismo protocolo para todos."
+          lede="Solo vehículos con nombre oficial: cada ficha cita el pie de foto o el anuncio de Rockstar que lo identifica. El rendimiento se publicará cuando lo midamos en partida, con el mismo método para todos."
           aside={
             <dl className={styles.ledger}>
               <div>

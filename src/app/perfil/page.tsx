@@ -51,7 +51,7 @@ export default async function PerfilPage() {
       />
       <div className={`wrap ${styles.body}`}>
         <section aria-labelledby="estadisticas">
-          <h2 id="estadisticas" className="t-label">
+          <h2 id="estadisticas" className="t-h3">
             Estadísticas personales
           </h2>
           <dl className={styles.stats}>
@@ -71,7 +71,7 @@ export default async function PerfilPage() {
             </h2>
             {groups.length === 0 ? (
               <EmptyState title="Sin favoritos todavía" action={{ href: '/guias', label: 'Explorar guías' }}>
-                <p>Guarda guías, personajes, vehículos, expedientes o lugares del mapa con el botón «Añadir a favoritos».</p>
+                <p>Guarda guías, personajes, vehículos, secretos o lugares del mapa con el botón «Añadir a favoritos».</p>
               </EmptyState>
             ) : (
               groups.map((g) => (

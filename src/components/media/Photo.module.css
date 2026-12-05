@@ -28,16 +28,14 @@
   padding: 3px 8px;
   background: rgb(10 11 14 / 0.62);
   color: rgb(244 240 234 / 0.82);
-  font-family: var(--font-mono);
+  font-family: var(--font-text);
   font-size: 10px;
-  letter-spacing: 0.06em;
   pointer-events: none;
 }
 .creditBelow {
   margin-top: var(--s-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.06em;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
 }
 .unavailable {
@@ -52,10 +50,8 @@
   border: var(--border);
 }
 .unavailableLabel {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
 }
 .unavailableText {

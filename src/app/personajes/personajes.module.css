@@ -57,10 +57,8 @@
   line-height: 1.1;
 }
 .rowAff {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
 }
 .rowExcerpt {
@@ -112,11 +110,9 @@
   text-align: left;
   padding: var(--s-3) var(--s-3) var(--s-3) 0;
   border-bottom: var(--border-strong);
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--fg-subtle);
 }
 .relTable td {
@@ -134,9 +130,8 @@
   text-decoration-color: var(--c-magenta);
 }
 .relSource {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.04em;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--fg-subtle);
 }
 .gallery {
@@ -185,10 +180,8 @@
   border-bottom: var(--border);
 }
 .factSource {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
   color: var(--st-official);
   white-space: nowrap;
 }

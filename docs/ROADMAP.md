@@ -7,7 +7,7 @@ Fecha: 2026-12-05. Prioridades:
 - **P2:** mejora importante.
 - **P3:** pulido.
 
-«Hecho» indica que se implementó y probó en la fase 4.0 (sin commit todavía).
+«Hecho» indica que se implementó y probó en la fase 4.0. La fase 5.0 (mapa completo y rediseño editorial) añade la sección «5.0» al final.
 
 ## P0
 
@@ -45,8 +45,8 @@ Fecha: 2026-12-05. Prioridades:
 | P2-5 | `/og` genera una imagen por cada título distinto | `src/app/og/route.tsx` | Aceptar solo títulos de páginas existentes (firma HMAC o identificador) o limitar por IP | Bajo | Título arbitrario → 404 o límite; los títulos reales siguen funcionando |
 | P2-6 | Tipografías: 201 KB en 6 ficheros | `src/app/layout.tsx` | Reducir IBM Plex Sans a 400/600 + cursiva tras revisar dónde se usan 500 y 700 | Medio (visual) | Capturas antes y después; peso de las fuentes |
 | P2-7 | Estadísticas de vehículos vacías | Panel → vehículos | Medirlas en partida con un método documentado (escala y condiciones ya modeladas) | Nulo técnico. **No inventar valores** | Cada valor con método y fecha |
-| P2-8 | Contenido que requiere el juego: coleccionables, misiones, calibración del mapa | Panel, `src/lib/seed/` | Verificación en partida; precisión «exacta» solo con coordenada medida | Nulo técnico. No inventar coordenadas | Cada punto con su procedencia y precisión |
-| P2-9 | Fichas del mapa con poco texto, todas indexables | `src/app/mapa/[slug]/page.tsx` | `noindex` en las que solo repiten el rótulo, hasta tener contenido propio | Bajo | Recuento de fichas indexables frente a `noindex` |
+| P2-8 | Contenido que requiere el juego: coleccionables, misiones, gasolineras, restaurantes, calibración del mapa y los 15 lugares sin posición | Panel, `src/lib/seed/` | Verificación en partida; precisión «exacta» solo con coordenada medida; nivel «Identificado visualmente» solo con captura propia | Nulo técnico. No inventar coordenadas | Cada punto con su procedencia, precisión y nivel de evidencia |
+| P2-9 | Fichas del mapa con poco texto, todas indexables (ahora 186 en el sitemap; las de la web oficial ya tienen texto propio) | `src/app/mapa/[slug]/page.tsx` | `noindex` en las que solo repiten el rótulo, hasta tener contenido propio | Bajo | Recuento de fichas indexables frente a `noindex` |
 | P2-10 | Sin ESLint ni integración continua | `package.json`, `.github/workflows/` | `eslint` + `eslint-config-next`; acción con `typecheck` y `build` | Bajo (dependencias de desarrollo) | La acción pasa en `main` |
 | P2-11 | Protección del repositorio | GitHub | Protección de `main`, escaneo de secretos con *push protection*, Dependabot | Nulo | Configuración visible en GitHub |
 
@@ -62,3 +62,16 @@ Fecha: 2026-12-05. Prioridades:
 | P3-6 | Etiqueta «rumor» | Solo si cambia la política editorial: migración que amplíe el `CHECK` de `verification`, sin borrar datos |
 | P3-7 | Analítica | Si el titular la quiere: sin cookies y autoalojada, actualizando la página de privacidad |
 | P3-8 | Página de error de servidor | Revisión visual forzando un error en desarrollo |
+
+## 5.0
+
+| ID | Tarea | Estado |
+| --- | --- | --- |
+| 5-1 | Inventario completo del póster oficial (aguas, carreteras, subdivisiones de condado, rótulos que faltaban) | **Hecho**: 48 entradas nuevas |
+| 5-2 | Lugares nombrados en la web oficial (ediciones, GTA+, «Cosas de Leónida», galería) | **Hecho**: 24 entradas (9 con posición de zona, 15 sin posición) |
+| 5-3 | Cinco niveles de evidencia, filtro y leyenda | **Hecho** |
+| 5-4 | Agrupación de marcadores, enlaces profundos con filtros, hoja móvil, ficha ampliada | **Hecho** |
+| 5-5 | Quitar la estética de terminal (monoespaciada, «expediente», códigos) | **Hecho**; la monoespaciada queda solo para código, atajos de teclado y campos técnicos del panel |
+| 5-6 | Datos de mapas comunitarios | Pendiente: comprobar licencia o pedir permiso; entrarían como «Identificación comunitaria» |
+| 5-7 | Delimitación de Leonida Keys | Pendiente: el póster no dibuja el límite de la región |
+| 5-8 | Revisión visual del panel con sesión tras el cambio tipográfico | **Pendiente: sesión del titular** (igual que P1-10) |

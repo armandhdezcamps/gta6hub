@@ -2,7 +2,7 @@ import { Breadcrumbs, type Crumb } from '@/components/ui/Breadcrumbs';
 import styles from './SectionMasthead.module.css';
 
 /**
- * Cabecera de sección. Comparte sistema (migas, índice, titular) pero cada sección
+ * Cabecera de sección. Comparte estructura (migas, antetítulo, titular) pero cada sección
  * decide su composición con `aside` (columna derecha) y `children` (franja inferior).
  */
 export function SectionMasthead({
@@ -28,7 +28,7 @@ export function SectionMasthead({
         <Breadcrumbs items={crumbs} />
         <div className={styles.grid} data-has-aside={aside ? '' : undefined}>
           <div className={styles.copy}>
-            <p className="t-label">{kicker}</p>
+            <p className="t-kicker t-kicker--accent">{kicker}</p>
             <h1 className={`t-display ${styles.title}`}>{title}</h1>
             {lede && <div className={`t-lead ${styles.lede}`}>{lede}</div>}
           </div>

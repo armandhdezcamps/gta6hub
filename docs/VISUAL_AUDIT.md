@@ -1,5 +1,7 @@
 # Auditoría visual
 
+> **Actualización 5.0 (2026-12-05):** rediseño editorial. Etiquetas, cifras y metadatos pasan de monoespaciada a sans, y desaparecen el lenguaje y los adornos de «archivo» (expedientes, números de caso, sellos, códigos de sección). La monoespaciada queda solo para código, atajos de teclado y campos técnicos del panel. El mapa tiene interfaz nueva: ver `docs/LEONIDA_MAP_AUDIT.md`. Las capturas y observaciones de abajo corresponden a la fase 4.0.
+
 Fecha: 2026-12-05. Continúa la revisión visual de la fase 3.0 (`docs/IMPLEMENTATION_REPORT.md`, `docs/BRAND_IMPLEMENTATION_REPORT.md`). En esa fase se corrigieron:
 
 - el menú móvil que quedaba bajo el mapa;

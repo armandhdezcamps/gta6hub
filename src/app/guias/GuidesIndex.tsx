@@ -39,7 +39,7 @@ export function GuidesIndex({ category }: { category?: Pick<Category, 'slug' | '
       <JsonLd data={collectionJsonLd(category ? category.name : 'Guías de GTA VI', path, guides)} />
       <SectionMasthead
         crumbs={category ? [{ name: 'Guías', path: '/guias' }, { name: category.name, path }] : [{ name: 'Guías', path }]}
-        kicker={category ? 'Guías · Sección' : 'Guías y walkthroughs'}
+        kicker={category ? 'Guías' : 'Guías y recorridos'}
         title={category ? category.name : 'Guías'}
         lede={
           category
@@ -61,7 +61,7 @@ export function GuidesIndex({ category }: { category?: Pick<Category, 'slug' | '
 
       <div className={`wrap ${styles.indexBody}`}>
         <nav className={styles.chapters} aria-label="Secciones de guías">
-          <p className="t-label">Índice</p>
+          <p className="t-label">Temas</p>
           <ol role="list">
             <li>
               <Link href="/guias" className={styles.chapter} aria-current={!category ? 'page' : undefined}>

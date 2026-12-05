@@ -389,16 +389,15 @@ ol[role='list'] {
   letter-spacing: -0.005em;
   color: var(--fg);
 }
-/* Una sola voz en mayúsculas monoespaciadas (antetítulos y rótulos);
-   los metadatos van en texto normal para no convertir la página en un panel de control. */
+/* Antetítulos y rótulos: voz editorial en redonda seminegrita, sin mayúsculas forzadas ni
+   monoespaciada (la monoespaciada queda para datos reales: código, atajos de teclado, cuadrículas). */
 .t-kicker,
 .t-label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
+  font-family: var(--font-text);
+  font-size: var(--fs-small);
   line-height: 1.4;
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
-  font-weight: 500;
+  letter-spacing: 0;
+  font-weight: 600;
 }
 .t-kicker {
   color: var(--fg-muted);
@@ -429,7 +428,6 @@ ol[role='list'] {
   color: var(--fg-subtle);
 }
 .t-num {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -551,10 +549,8 @@ a:hover .headline-link,
   gap: var(--s-2);
 }
 .field__label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
+  font-size: var(--fs-small);
+  font-weight: 600;
   color: var(--fg-muted);
 }
 .field__hint {
@@ -716,8 +712,7 @@ a:hover .headline-link,
 }
 .prose li::marker {
   color: var(--fg-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.85em;
+  font-size: 0.9em;
 }
 .prose blockquote {
   padding-left: var(--s-5);
@@ -772,10 +767,8 @@ a:hover .headline-link,
   display: none;
 }
 .prose .md-spoiler__tag {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
+  font-size: var(--fs-small);
+  font-weight: 600;
   color: var(--warn);
 }
 .prose .md-spoiler__body {
