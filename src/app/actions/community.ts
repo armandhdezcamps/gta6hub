@@ -4,9 +4,11 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { getCurrentUser } from '@/lib/auth';
+import { getEntryById } from '@/lib/content';
+import { get } from '@/lib/db';
 import { createComment, createPost, deleteOwnComment, report, votePost } from '@/lib/community';
 import { clientKey, hit } from '@/lib/rate-limit';
-import { POST_KINDS, REPORT_REASONS, type PostKind, type ReportReason } from '@/lib/taxonomy';
+import { entryHref, POST_KINDS, REPORT_REASONS, type PostKind, type ReportReason } from '@/lib/taxonomy';
 import { REGIONS } from '@/lib/leonida';
 import type { FormState } from './auth';
 
@@ -14,8 +16,14 @@ const CommentSchema = z.object({
   targetType: z.enum(['entry', 'post']),
   targetId: z.coerce.number().int().positive(),
   body: z.string().trim().min(2, 'El comentario está vacío.').max(2000, 'Máximo 2000 caracteres.'),
-  path: z.string().startsWith('/'),
 });
+
+/** Página que muestra los comentarios de un contenido. Se calcula en el servidor: no se acepta una ruta del formulario. */
+function commentsPath(targetType: string, targetId: number): string | null {
+  if (targetType === 'post') return `/comunidad/${targetId}`;
+  const entry = getEntryById(targetId);
+  return entry ? entryHref(entry.type, entry.slug) : null;
+}
 
 export async function commentAction(_prev: FormState, form: FormData): Promise<FormState> {
   const user = await getCurrentUser();
@@ -25,7 +33,8 @@ export async function commentAction(_prev: FormState, form: FormData): Promise<F
   if (!parsed.success) return { fieldErrors: { body: parsed.error.issues[0].message }, values: { body: String(form.get('body') ?? '') } };
   const id = createComment(user.id, parsed.data.targetType, parsed.data.targetId, parsed.data.body);
   if (!id) return { error: 'Este contenido ya no admite comentarios.' };
-  revalidatePath(parsed.data.path);
+  const path = commentsPath(parsed.data.targetType, parsed.data.targetId);
+  if (path) revalidatePath(path);
   return { ok: true };
 }
 
@@ -33,9 +42,11 @@ export async function deleteCommentAction(form: FormData) {
   const user = await getCurrentUser();
   if (!user) return;
   const id = Number(form.get('id'));
-  const path = String(form.get('path') ?? '/');
-  if (Number.isInteger(id)) deleteOwnComment(user.id, id);
-  revalidatePath(path.startsWith('/') ? path : '/');
+  if (!Number.isInteger(id)) return;
+  const target = get<{ target_type: string; target_id: number }>('SELECT target_type, target_id FROM comments WHERE id = ?', id);
+  if (!target || !deleteOwnComment(user.id, id)) return;
+  const path = commentsPath(target.target_type, target.target_id);
+  if (path) revalidatePath(path);
 }
 
 const PostSchema = z.object({

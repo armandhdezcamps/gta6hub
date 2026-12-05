@@ -176,6 +176,21 @@ export function countEntries(opts: Pick<ListOptions, 'type' | 'category' | 'veri
   return row?.n ?? 0;
 }
 
+/** ¿Hay contenido publicado y no de demostración? Las páginas de categoría vacías no se indexan. */
+export function hasIndexableEntries(type: EntryType, opts: { category?: string; spoiler?: Spoiler } = {}): boolean {
+  const where = ['e.type = ?', `e.status = 'published'`, 'e.is_demo = 0'];
+  const params: string[] = [type];
+  if (opts.category) {
+    where.push('c.slug = ?');
+    params.push(opts.category);
+  }
+  if (opts.spoiler) {
+    where.push('e.spoiler = ?');
+    params.push(opts.spoiler);
+  }
+  return !!get(`SELECT 1 FROM entries e LEFT JOIN categories c ON c.id = e.category_id WHERE ${where.join(' AND ')} LIMIT 1`, ...params);
+}
+
 export function getEntry<D = Record<string, unknown>>(
   type: EntryType,
   slug: string,

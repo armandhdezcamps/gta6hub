@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { can, getCurrentUser, recentAudit } from '@/lib/auth';
+import { can, recentAudit, requirePermission } from '@/lib/auth';
 import { all, get } from '@/lib/db';
 import { relativeTime } from '@/lib/format';
 import { TYPE_LABELS } from '@/lib/taxonomy';
@@ -9,7 +9,8 @@ import styles from './admin.module.css';
 export const metadata = { title: 'Resumen' };
 
 export default async function AdminHome({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
-  const user = (await getCurrentUser())!;
+  // Comprobación propia: el layout no se vuelve a ejecutar en navegaciones parciales, así que no basta con su guarda.
+  const user = await requirePermission('admin.access');
   const denied = (await searchParams).denegado;
   const counts = all<{ type: EntryType; status: string; n: number }>('SELECT type, status, COUNT(*) AS n FROM entries GROUP BY type, status');
   const n = (t: EntryType, s: string) => counts.find((c) => c.type === t && c.status === s)?.n ?? 0;

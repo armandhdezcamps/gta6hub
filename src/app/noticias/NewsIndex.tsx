@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { countEntries, getCategories, listEntries } from '@/lib/content';
 import { formatDate, formatDayMonth } from '@/lib/format';
@@ -18,6 +19,7 @@ export function NewsIndex({ category, page }: { category?: { slug: string; name:
   const cats = getCategories('news');
   const total = countEntries({ type: 'news', category: category?.slug });
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+  if (page > pages) notFound();
   const items = listEntries({ type: 'news', category: category?.slug, limit: PER_PAGE, offset: (page - 1) * PER_PAGE });
   const showLead = page === 1 && items.length > 0;
   const lead = showLead ? items[0] : null;

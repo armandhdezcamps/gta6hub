@@ -7,10 +7,27 @@ import { headers } from 'next/headers';
  */
 const buckets = new Map<string, number[]>();
 
+/**
+ * IP del cliente para los límites por conexión.
+ *
+ * Next solo rellena X-Forwarded-For cuando la petición no la trae, así que el primer valor de la lista
+ * lo decide el cliente y no sirve para limitar. Se toma la entrada que añadió el último proxy de confianza:
+ * por defecto la última (un proxy inverso delante, p. ej. nginx con `$proxy_add_x_forwarded_for`).
+ * Con varios proxies encadenados (CDN + nginx), TRUSTED_PROXY_HOPS indica cuántos hay.
+ *
+ * Sin proxy delante la cabecera sigue siendo manipulable: por eso el inicio de sesión se limita también por cuenta.
+ */
+export function clientIp(h: Headers): string {
+  const hops = Math.max(1, Number.parseInt(process.env.TRUSTED_PROXY_HOPS ?? '1', 10) || 1);
+  const chain = (h.get('x-forwarded-for') ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return chain[Math.max(0, chain.length - hops)] || h.get('x-real-ip') || 'local';
+}
+
 export async function clientKey(scope: string): Promise<string> {
-  const h = await headers();
-  const ip = h.get('x-forwarded-for')?.split(',')[0]?.trim() || h.get('x-real-ip') || 'local';
-  return `${scope}:${ip}`;
+  return `${scope}:${clientIp(await headers())}`;
 }
 
 /** Devuelve true si la acción está permitida y la registra. */

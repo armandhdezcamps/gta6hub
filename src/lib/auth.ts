@@ -34,6 +34,12 @@ export async function destroySession() {
   store.delete(SESSION_COOKIE);
 }
 
+/** Cierra las demás sesiones del usuario y conserva la de esta petición (tras cambiar la contraseña). */
+export async function revokeOtherSessions(userId: number) {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  run('DELETE FROM sessions WHERE user_id = ? AND id <> ?', userId, token ? sha256(token) : '');
+}
+
 interface UserRow {
   id: number;
   email: string;

@@ -21,7 +21,6 @@ export const metadata: Metadata = {
   title: { default: `${SITE_NAME} — GTA 6 en español: mapa oficial, guías y noticias`, template: `%s · ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,

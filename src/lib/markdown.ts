@@ -41,7 +41,8 @@ export function escapeHtml(s: string): string {
 function safeUrl(raw: string): string | null {
   const url = raw.replace(/&amp;/g, '&');
   if (/^https?:\/\/[^\s]+$/i.test(url)) return url;
-  if (/^\/(?!\/)[^\s]*$/.test(url)) return url;
+  // Rutas internas. Se rechaza cualquier «\»: los navegadores leen «/\dominio» como «//dominio» (enlace externo disfrazado).
+  if (/^\/(?![/\\])[^\s\\]*$/.test(url)) return url;
   if (/^#[\w-]+$/.test(url)) return url;
   return null;
 }

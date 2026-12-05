@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getCategory } from '@/lib/content';
+import { getCategory, hasIndexableEntries } from '@/lib/content';
 import { pageMetadata } from '@/lib/seo';
 import { parsePage } from '@/components/ui/Pagination';
 import { NewsIndex } from '../../NewsIndex';
@@ -22,12 +22,20 @@ const SEO: Record<string, { title: string; description: string }> = {
   },
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug } = await params;
   const cat = getCategory('news', slug);
   if (!cat) return {};
+  const page = parsePage((await searchParams).pagina);
   const seo = SEO[slug] ?? { title: `${cat.name} · Noticias de GTA 6`, description: cat.description };
-  return pageMetadata({ ...seo, path: `/noticias/categoria/${slug}`, kicker: cat.name });
+  const base = `/noticias/categoria/${slug}`;
+  return pageMetadata({
+    ...seo,
+    title: page > 1 ? `${seo.title} · Página ${page}` : seo.title,
+    path: page > 1 ? `${base}?pagina=${page}` : base,
+    kicker: cat.name,
+    noindex: !hasIndexableEntries('news', { category: slug }),
+  });
 }
 
 export default async function NewsCategoryPage({ params, searchParams }: Props) {

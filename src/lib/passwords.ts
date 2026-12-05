@@ -35,6 +35,18 @@ export async function verifyPassword(password: string, stored: string): Promise<
   return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
 
+let dummyHash: Promise<string> | null = null;
+
+/**
+ * Para correos que no existen: hace el mismo cálculo scrypt que una comprobación real y devuelve false.
+ * Así el tiempo de respuesta del inicio de sesión no delata qué cuentas existen.
+ */
+export async function verifyDummyPassword(password: string): Promise<false> {
+  dummyHash ??= hashPassword(randomBytes(16).toString('hex'));
+  await verifyPassword(password, await dummyHash);
+  return false;
+}
+
 /** Variante síncrona, solo para el arranque inicial (creación de admin desde variables de entorno). */
 export function hashPasswordSync(password: string): string {
   const salt = randomBytes(16);

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getCategory } from '@/lib/content';
+import { getCategory, hasIndexableEntries } from '@/lib/content';
 import { pageMetadata } from '@/lib/seo';
 import { GuidesIndex, NO_SPOILERS } from '../../GuidesIndex';
 
@@ -39,7 +39,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = resolve(slug);
   if (!cat) return {};
   const seo = SEO[slug] ?? { title: `${cat.name} · Guías de GTA 6`, description: cat.description };
-  return pageMetadata({ ...seo, path: `/guias/categoria/${slug}`, kicker: cat.name });
+  const indexable =
+    slug === NO_SPOILERS.slug ? hasIndexableEntries('guide', { spoiler: 'none' }) : hasIndexableEntries('guide', { category: slug });
+  // Mientras la sección no tenga guías publicadas, la página sigue disponible pero no se indexa.
+  return pageMetadata({ ...seo, path: `/guias/categoria/${slug}`, kicker: cat.name, noindex: !indexable });
 }
 
 export default async function GuideCategoryPage({ params }: Props) {

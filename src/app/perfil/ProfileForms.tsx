@@ -32,7 +32,7 @@ export function PasswordForm() {
   useEffect(() => {
     if (state.ok) {
       ref.current?.reset();
-      toast('Contraseña cambiada.');
+      toast('Contraseña cambiada. Se han cerrado tus otras sesiones.');
     }
   }, [state, toast]);
   const e = state.fieldErrors ?? {};

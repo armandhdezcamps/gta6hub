@@ -178,8 +178,9 @@ Tokens: `src/app/globals.css`.
 
 ## SEO
 
-- Metadatos únicos por página, URL canónica y Open Graph/Twitter con imagen generada en `/og` (logo + titular).
-- `sitemap.xml` dinámico y `robots.txt`.
+- Metadatos únicos por página, URL canónica propia (también en cada página del archivo de noticias) y Open Graph/Twitter con imagen generada en `/og` (logo + titular).
+- `sitemap.xml` dinámico y `robots.txt`. Las categorías sin contenido publicado, la búsqueda, el acceso y las fichas de demostración no se indexan.
+- Auditoría completa: [`docs/SEO_AUDIT.md`](docs/SEO_AUDIT.md).
 - Datos estructurados: `BreadcrumbList`, `NewsArticle`/`Article`, `CollectionPage`, `ProfilePage` y `WebSite` con `SearchAction`.
 - Los 404 devuelven el código 404 real.
 
@@ -214,7 +215,8 @@ Detalle completo y limitaciones: [`docs/IMPLEMENTATION_REPORT.md`](docs/IMPLEMEN
 - **Contenido verificado en partida:** coleccionables, misiones, calibración del mapa y estadísticas de vehículos.
 - **Correo saliente** (recuperar contraseña y verificar el correo): requiere un proveedor SMTP o transaccional. Hasta entonces, un administrador puede restablecer el acceso con `npm run admin:create` y los usuarios pueden cambiar su contraseña desde el perfil.
 - **Escalado horizontal:** el limitador de frecuencia vive en memoria y SQLite asume una sola instancia. Para varias réplicas, cambia a Postgres y a un almacén compartido (Redis).
-- **CSP estricta con nonces:** ya se envían cabeceras de seguridad básicas; falta la política de contenido.
+- **CSP con nonces:** ya hay una política de contenido de base (solo el propio dominio) y HSTS en producción; falta quitar `'unsafe-inline'` de los scripts con un nonce por petición. Ver [`docs/SECURITY_AUDIT.md`](docs/SECURITY_AUDIT.md).
+- **Copias de seguridad de SQLite:** todavía sin script ni tarea programada (ver [`docs/ROADMAP.md`](docs/ROADMAP.md), P1-9).
 - **Internacionalización:** las entradas ya guardan `locale`; faltan las rutas `/en` y `hreflang`.
 - **Analítica:** no hay seguimiento. «Lo más leído» usa un contador de visitas propio.
 
@@ -235,4 +237,9 @@ Cualquier servidor con Node 24+ y disco persistente: VPS, Fly.io con volumen, Ra
 - los originales de imagen, porque los derivados se generan desde ellos;
 - `data/map-tiles/`.
 
-Variables: `NEXT_PUBLIC_SITE_URL`, `OFFICIAL_MEDIA`, y opcionalmente `DATABASE_PATH` y `UPLOADS_DIR`. Plataformas sin disco persistente, como Vercel o Netlify, necesitarían una base de datos gestionada y un almacenamiento de objetos para los derivados.
+Variables: `NEXT_PUBLIC_SITE_URL`, `OFFICIAL_MEDIA`, y opcionalmente `DATABASE_PATH`, `UPLOADS_DIR` y `TRUSTED_PROXY_HOPS`. Plataformas sin disco persistente, como Vercel o Netlify, necesitarían una base de datos gestionada y un almacenamiento de objetos para los derivados.
+
+- **`NEXT_PUBLIC_SITE_URL` se incrusta al compilar:** defínela antes de `npm run build`, o las canónicas, el sitemap y Open Graph apuntarán a `localhost`.
+- **Proxy inverso con HTTPS** (nginx, Caddy…) delante de `next start`, que añada la IP real a `X-Forwarded-For`. Si hay varios proxies encadenados (CDN + nginx), `TRUSTED_PROXY_HOPS` indica cuántos.
+- **Una sola instancia:** SQLite y el limitador de frecuencia viven en el propio servidor.
+- Lista completa: [`docs/SECURITY_AUDIT.md`](docs/SECURITY_AUDIT.md), §6. Estado del producto y prioridades: [`docs/PRODUCT_AUDIT.md`](docs/PRODUCT_AUDIT.md) y [`docs/ROADMAP.md`](docs/ROADMAP.md).
